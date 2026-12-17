@@ -17,8 +17,7 @@
 <meta property="og:image:alt" content="가게 입구에 붙은 QR 안내판">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:'Pretendard';src:url('happyus/fonts/pretendard-400.woff2') format('woff2'),url('happyus/fonts/pretendard-400.woff') format('woff'),url('happyus/fonts/pretendard-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Pretendard';src:url('happyus/fonts/pretendard-600.woff2') format('woff2'),url('happyus/fonts/pretendard-600.woff') format('woff'),url('happyus/fonts/pretendard-600.ttf') format('truetype');font-weight:500 800;font-style:normal;font-display:swap}
+/* 네일트리 페이지와 같은 글씨체 설정 — 웹폰트를 따로 불러오지 않고 같은 폰트 스택을 씁니다 */
 @font-face{font-family:'Marcellus';src:url('happyus/fonts/marcellus.woff2') format('woff2'),url('happyus/fonts/marcellus.woff') format('woff'),url('happyus/fonts/marcellus.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 
 :root{
@@ -30,11 +29,15 @@
 html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{
   margin:0;background:var(--paper);color:var(--ink);
-  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:Pretendard,-apple-system,system-ui,sans-serif;
   font-size:18px;line-height:1.78;word-break:keep-all;overflow-wrap:break-word;
   overflow-x:hidden;
   padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
 }
+img{-webkit-user-drag:none;user-select:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 h1,h2,h3,p,ul{margin:0}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue-l);outline-offset:3px}
@@ -53,16 +56,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 header.top{padding:34px 0 0;text-align:center}
 .brand{font-size:12.5px;letter-spacing:.01em;line-height:1.5;color:var(--blue);font-weight:600}
 .brand .en{font-family:Marcellus,serif;letter-spacing:.14em}
-.kicker{display:inline-block;margin:16px 0 0;font-size:14px;line-height:1.55;font-weight:800;color:var(--navy);
-  background:var(--sky);border:1px solid #cfe0f5;border-radius:16px;padding:8px 16px;letter-spacing:-.01em}
+.kicker{display:inline-block;margin:18px 0 0;font-size:clamp(16px,4vw,23px);line-height:1.5;font-weight:800;color:#fff;
+  background:linear-gradient(165deg,#1f5fae,#0e2b52);border-radius:14px;padding:12px 24px;letter-spacing:-.01em;
+  box-shadow:0 10px 26px rgba(14,43,82,.20)}
 .kicker span{display:block}
+.kicker span + span{font-size:1.04em}
 h1{font-size:clamp(23px,6.4vw,42px);line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.035em;margin:16px 0 0}
 h1 .hl{color:var(--blue);display:inline-block}
 .lead{font-size:17px;line-height:1.8;color:#41556f;margin:16px auto 0;max-width:640px}
 .lead-sub{font-size:16px;line-height:1.85;color:#41556f;margin:8px auto 0;max-width:640px}
 .promise{display:flex;gap:8px;list-style:none;padding:0;margin:20px 0 0;justify-content:center;flex-wrap:wrap}
-.promise li{font-size:15px;line-height:1.4;font-weight:700;color:var(--navy);background:var(--sky);border-radius:10px;padding:9px 13px}
+.promise li{font-size:16px;line-height:1.4;font-weight:800;color:var(--navy);background:#fff;
+  border:1px solid #d6e3f4;border-radius:10px;padding:9px 14px;box-shadow:0 3px 10px rgba(16,48,95,.05)}
 .promise li::before{content:"✓ ";color:var(--blue)}
+.promise li .hy{background:linear-gradient(transparent 54%,var(--mark) 54%);padding:0 3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 .cards-note{text-align:center;font-size:14px;line-height:1.6;color:var(--muted);margin:24px 0 0}
 .cards{display:grid;gap:20px;margin:14px 0 0;grid-template-columns:1fr}
@@ -165,6 +173,8 @@ section.block{margin:42px 0 0}
 .cost .head .ic{width:24px;height:24px}
 .cost .head b{font-size:20px;line-height:1.35;color:var(--navy);font-weight:800;letter-spacing:-.02em}
 .cost .box p{font-size:16px;line-height:1.6;color:var(--body);margin-top:6px}
+.cost .box p.caution{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff8e6;
+  border:1px solid #f2dfa8;font-size:15px;line-height:1.55;color:#6b4c00;font-weight:600}
 .cost .box.zero{background:var(--navy);border-color:var(--navy)}
 .cost .box.zero .n{color:#9dc4f0}
 .cost .box.zero .head{color:#9dc4f0;margin-top:10px}
@@ -238,7 +248,7 @@ footer .more a{color:var(--blue);font-weight:700;text-decoration:none}
 try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","ko"); }catch(e){}
 </script>
 </head>
-<body>
+<body onselectstart="return false" ondragstart="return false">
 
 <div class="topbar">탑신디 · 소상공인·자영업자 QR 모바일 가게 페이지 제작</div>
 
@@ -250,7 +260,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
     <p class="lead">해운대 네일숍 실제 납품 페이지입니다.<br>한국어 · English · 中文 · 日本語</p>
     <p class="lead-sub">손님은 QR만 찍으면 메뉴·가격·오시는 길을 바로 봅니다.</p>
     <ul class="promise">
-      <li>설치 없음</li><li>로그인 없음</li><li>가입 없음</li>
+      <li><span class="hy">설치 없음</span></li><li><span class="hy">로그인 없음</span></li><li><span class="hy">가입 없음</span></li>
     </ul>
   </header>
 
@@ -318,17 +328,17 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
     <div class="sec-h"><h2><span class="mk">실제 매장</span>에 이렇게 적용됩니다</h2><span class="en">IN-STORE EXAMPLES</span></div>
     <div class="shots">
       <figure class="shot">
-        <img src="img/store-qr-entrance.jpg" alt="가게 입구 유리에 붙은 가격표 QR 안내판과 명함통" loading="lazy" width="900" height="1599">
+        <img src="img/store-qr-entrance.jpg" alt="가게 입구 유리에 붙은 가격표 QR 안내판과 명함통" loading="lazy" width="900" height="1200">
         <figcaption class="cap"><em>입구 · 카운터</em><b>입구용 QR 스티커</b>
           <span>문 앞·카운터에 붙여 두면 손님이 바로 확인합니다.</span></figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/store-qr-wifi.jpg" alt="매장 안내 데스크 위의 와이파이 자동접속 QR 스탠드" loading="lazy" width="900" height="1599">
+        <img src="img/store-qr-wifi.jpg" alt="매장 안내 데스크 위의 와이파이 자동접속 QR 스탠드" loading="lazy" width="900" height="1200">
         <figcaption class="cap"><em>매장 안내데스크</em><b>매장용 QR · 와이파이</b>
           <span>스캔 한 번이면 자동 접속됩니다.</span></figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/store-qr-review.jpg" alt="테이블 위의 네이버 영수증 리뷰 QR 스탠드" loading="lazy" width="900" height="1599">
+        <img src="img/store-qr-review.jpg" alt="테이블 위의 네이버 영수증 리뷰 QR 스탠드" loading="lazy" width="900" height="1200">
         <figcaption class="cap"><em>테이블</em><b>매장용 QR · 네이버 리뷰</b>
           <span>테이블에 두면 바로 리뷰로 이동합니다.</span></figcaption>
       </figure>
@@ -431,6 +441,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
       <div class="head"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8l1.1-4.3 9.7-9.7a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7l-9.7 9.7-4.3 1.1z"/><path d="M14.1 7l2.9 2.9"/></svg><b>수정 안내</b></div>
       <p>가격표나 영업시간이 바뀌면 사진 한 장 보내 주세요.</p>
       <p>숫자와 글자는 그때마다 바꿔 드립니다. 구조를 새로 바꾸는 일은 상담할 때 정합니다.</p>
+      <p class="caution">단, 수정이 너무 많거나 별도 도메인으로 연결하는 경우, 매달 사진이나 내용이 바뀌는 경우에는 비용이 추가될 수 있습니다.</p>
     </div>
   </section>
 
