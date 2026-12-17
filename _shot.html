@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>preview</title>
+<style>
+  html,body{margin:0;background:#20242b;font-family:system-ui,sans-serif}
+  .row{display:flex;gap:24px;padding:16px;align-items:flex-start}
+  .box{background:#111;padding:8px;border-radius:8px}
+  .lbl{color:#9fb6d4;font-size:12px;letter-spacing:.08em;padding:2px 0 6px}
+  iframe{display:block;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="box">
+    <div class="lbl">MOBILE 390 x 844</div>
+    <iframe id="m" src="./?v=scrap6" width="390" height="844" scrolling="no"></iframe>
+  </div>
+  <div class="box">
+    <div class="lbl">DESKTOP 1280 x 900</div>
+    <iframe id="d" src="./?v=scrap6" width="1280" height="900" scrolling="no"></iframe>
+  </div>
+</div>
+<script>
+  // 각 iframe을 신문 스크랩 섹션 위치로 이동
+  function go(){
+    try{
+      var f=document.getElementById('m');
+      f.contentWindow.document.getElementById('press').scrollIntoView();
+    }catch(e){}
+    try{
+      var g=document.getElementById('d');
+      var el=g.contentWindow.document.getElementById('portfolio');
+      g.contentWindow.scrollTo(0, g.contentWindow.document.getElementById('press').offsetTop - 40);
+    }catch(e){}
+  }
+  setTimeout(go, 2500);
+  setTimeout(go, 5000);
+</script>
+</body>
+</html>
