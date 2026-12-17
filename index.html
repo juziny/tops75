@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0a1c36">
-<title>사장님 대신 일하는 QR 가게판</title>
+<title>사장님 대신 일하는 QR 안내판</title>
 <meta name="description" content="가격 묻는 전화, 외국인 손님 응대를 QR 한 장이 대신합니다. 해운대 네일숍 실제 납품 사례와 업종별 샘플, 제작 혜택과 상담 안내.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="탑신디">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="사장님 대신 일하는 QR 가게판">
+<meta property="og:title" content="사장님 대신 일하는 QR 안내판">
 <meta property="og:description" content="소상공인·자영업자를 위한 QR 모바일 가게 페이지 제작. 해운대 네일숍 실제 납품 · 한국어/English/中文/日本語 · 앱 설치 없이 바로 열립니다.">
 <meta property="og:url" content="https://tops75.co.kr/">
 <meta property="og:image" content="https://tops75.co.kr/img/og-tops75-scan.jpg">
@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="가게 유리문에 붙은 QR 코드를 스마트폰으로 찍는 여성의 뒷모습 — 탑신디 QR 모바일 가게 페이지">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="사장님 대신 일하는 QR 가게판">
+<meta name="twitter:title" content="사장님 대신 일하는 QR 안내판">
 <meta name="twitter:image" content="https://tops75.co.kr/img/og-tops75-scan.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -37,8 +37,8 @@
   --line:rgba(15,39,71,.08); --line-2:rgba(15,39,71,.14);
   --slate:#f4f7fb; --paper:#f3f7fd; --mark:#ffe680; --gold:#e0b93f;
   --r-xl:26px; --r-lg:22px; --r-md:18px; --r-sm:14px;
-  --shadow-card:0 1px 2px rgba(9,30,60,.04),0 14px 28px -12px rgba(9,30,60,.14),0 32px 56px -32px rgba(9,30,60,.20);
-  --shadow-soft:0 1px 2px rgba(9,30,60,.04),0 8px 20px -12px rgba(9,30,60,.18);
+  --shadow-card:0 1px 2px rgba(9,30,60,.05),0 16px 32px -22px rgba(9,30,60,.26);
+  --shadow-soft:0 1px 2px rgba(9,30,60,.04),0 8px 18px -14px rgba(9,30,60,.20);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -72,30 +72,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   position:relative;overflow:hidden;
   color:#eaf2ff;
   background:
-    radial-gradient(900px 420px at 82% -10%,rgba(63,134,214,.42),rgba(10,28,54,0) 64%),
-    radial-gradient(620px 380px at 4% 2%,rgba(31,95,174,.34),rgba(10,28,54,0) 60%),
+    radial-gradient(820px 420px at 74% -12%,rgba(63,134,214,.40),rgba(10,28,54,0) 66%),
     linear-gradient(166deg,#0a1c36 0%,#0d2445 48%,#13315c 100%);
   border-radius:0 0 30px 30px;
   padding:26px 0 clamp(48px,8.5vw,82px);
-  box-shadow:0 30px 70px -40px rgba(6,20,38,.85);
+  box-shadow:0 22px 50px -40px rgba(6,20,38,.85);
   text-align:center;
-}
-.hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
-  background-size:46px 46px;
-  -webkit-mask-image:radial-gradient(72% 58% at 50% 4%,#000 12%,rgba(0,0,0,0) 76%);
-  mask-image:radial-gradient(72% 58% at 50% 4%,#000 12%,rgba(0,0,0,0) 76%);
-}
-.hero::after{
-  content:"";position:absolute;left:50%;top:-190px;transform:translateX(-50%);
-  width:min(880px,135%);height:460px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(124,180,240,.30),rgba(124,180,240,0));
 }
 .hero .wrap{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:11px}
-.brand-mark{width:42px;height:42px;border-radius:13px;display:block;flex:0 0 auto;
-  box-shadow:0 12px 26px -10px rgba(0,0,0,.9),0 0 0 1px rgba(160,200,245,.26) inset,0 0 44px -14px rgba(96,156,232,.9)}
 .brand-txt{display:flex;align-items:baseline;gap:8px;min-width:0}
 .brand-txt .en{font-family:Marcellus,serif;font-size:15px;letter-spacing:.24em;color:#fff;line-height:1.2}
 .brand-txt .dot{width:4px;height:4px;border-radius:50%;background:rgba(160,200,245,.65);flex:0 0 auto;transform:translateY(-3px)}
@@ -106,10 +91,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .kicker{
   display:inline-flex;flex-direction:column;gap:1px;margin:26px 0 0;
   padding:11px 18px;border-radius:15px;
-  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05));
+  background:rgba(255,255,255,.12);
   border:1px solid rgba(146,192,246,.34);
-  box-shadow:0 16px 34px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 10px 22px -18px rgba(0,0,0,.85);
   font-size:clamp(15.5px,3.6vw,16.5px);line-height:1.55;font-weight:700;
   letter-spacing:-.005em;color:#c6dcf7;text-align:left;
 }
@@ -118,7 +102,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 h1{
   font-size:clamp(31px,8.6vw,56px);line-height:1.26;font-weight:900;
   color:#fff;letter-spacing:-.04em;margin:20px 0 0;
-  text-shadow:0 4px 28px rgba(4,16,34,.5);
+  text-shadow:0 1px 3px rgba(4,16,34,.4);
 }
 h1 .hl{color:#a3cbff;display:inline-block}
 .hero-lead{
@@ -135,7 +119,7 @@ h1 .hl{color:#a3cbff;display:inline-block}
   display:inline-flex;align-items:center;gap:6px;
   font-size:16px;line-height:1.35;font-weight:800;color:#0e2b52;
   background:#fff;border-radius:999px;padding:10px 16px;
-  box-shadow:0 4px 10px -6px rgba(0,0,0,.6),0 12px 24px -16px rgba(0,0,0,.85);
+  box-shadow:0 6px 16px -12px rgba(0,0,0,.8);
 }
 .promise li::before{content:"✓";color:var(--blue);font-weight:900;font-size:15px;line-height:1}
 .promise li .hy{background:linear-gradient(transparent 54%,var(--mark) 54%);padding:0 3px;
@@ -148,9 +132,8 @@ h1 .hl{color:#a3cbff;display:inline-block}
 }
 .hero-cta a:hover{transform:translateY(-1px)}
 .hero-cta .primary{background:#fff;color:#0e2b52;
-  box-shadow:0 16px 30px -16px rgba(0,0,0,.95),inset 0 -1px 0 rgba(15,39,71,.08)}
-.hero-cta .ghost{background:rgba(255,255,255,.07);color:#eaf2ff;border:1px solid rgba(160,200,245,.4);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  box-shadow:0 12px 24px -16px rgba(0,0,0,.9)}
+.hero-cta .ghost{background:rgba(255,255,255,.10);color:#eaf2ff;border:1px solid rgba(160,200,245,.4)}
 .hero-cta .ghost:hover{background:rgba(255,255,255,.13)}
 
 /* ============ SECTION SHELL ============ */
@@ -197,7 +180,7 @@ h1 .hl{color:#a3cbff;display:inline-block}
 .phone{
   width:262px;max-width:100%;margin:2px auto;background:linear-gradient(165deg,#1a3659,#07182c);
   border-radius:38px;padding:9px;position:relative;
-  box-shadow:0 24px 46px -22px rgba(7,24,44,.7),0 2px 0 rgba(255,255,255,.14) inset,0 0 0 1px rgba(7,24,44,.5);
+  box-shadow:0 18px 34px -22px rgba(7,24,44,.7),0 0 0 1px rgba(7,24,44,.5);
 }
 .phone::before{
   content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);
@@ -221,7 +204,7 @@ h1 .hl{color:#a3cbff;display:inline-block}
 }
 .btn:hover{transform:translateY(-1px)}
 .btn.main{background:linear-gradient(180deg,#2f74c9,#1b539b);color:#fff;border:1px solid #1a4f95;
-  box-shadow:0 14px 26px -14px rgba(31,95,174,.85),inset 0 1px 0 rgba(255,255,255,.2)}
+  box-shadow:0 10px 20px -14px rgba(31,95,174,.85)}
 .btn.ghost{background:#fff;border:1px solid var(--line-2);color:var(--ink);box-shadow:var(--shadow-soft)}
 .qrbox{
   display:flex;gap:14px;align-items:center;border:1px solid #e1ebf8;border-radius:16px;
@@ -250,11 +233,10 @@ h1 .hl{color:#a3cbff;display:inline-block}
   padding:clamp(24px,5vw,34px) clamp(20px,4.5vw,30px);
   color:#eef5ff;
   background:
-    radial-gradient(560px 240px at 88% -14%,rgba(224,185,63,.24),rgba(224,185,63,0) 62%),
-    radial-gradient(520px 260px at 0% 108%,rgba(47,116,201,.4),rgba(47,116,201,0) 64%),
+    radial-gradient(540px 250px at 88% -14%,rgba(224,185,63,.22),rgba(224,185,63,0) 62%),
     linear-gradient(158deg,#123b70 0%,#0e2b52 58%,#0a2140 100%);
   border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 28px 60px -30px rgba(6,20,38,.6),inset 0 1px 0 rgba(255,255,255,.14);
+  box-shadow:0 20px 44px -30px rgba(6,20,38,.6);
 }
 .free .tag{
   display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.12em;
@@ -342,7 +324,7 @@ h1 .hl{color:#a3cbff;display:inline-block}
     radial-gradient(520px 220px at 88% -18%,rgba(63,134,214,.42),rgba(63,134,214,0) 62%),
     linear-gradient(158deg,#123b70,#0a2140);
   border-color:rgba(255,255,255,.12);color:#fff;
-  box-shadow:0 28px 56px -28px rgba(6,20,38,.6),inset 0 1px 0 rgba(255,255,255,.14);
+  box-shadow:0 20px 44px -28px rgba(6,20,38,.6);
 }
 .cost .box.zero .n{color:#9dc4f0}
 .cost .box.zero .head{color:#9dc4f0;margin-top:12px}
@@ -359,7 +341,7 @@ h1 .hl{color:#a3cbff;display:inline-block}
   background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:0;
   box-shadow:var(--shadow-soft);overflow:hidden;transition:border-color .18s ease,box-shadow .18s ease;
 }
-.faq details[open]{border-color:#c9dcf4;box-shadow:0 1px 2px rgba(9,30,60,.04),0 16px 30px -18px rgba(9,30,60,.3)}
+.faq details[open]{border-color:#c9dcf4;box-shadow:0 1px 2px rgba(9,30,60,.05),0 14px 26px -20px rgba(9,30,60,.28)}
 .faq summary{
   list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;
   font-size:17px;line-height:1.6;font-weight:800;color:var(--ink);
@@ -393,7 +375,7 @@ h1 .hl{color:#a3cbff;display:inline-block}
   background:linear-gradient(180deg,#2f74c9,#1b539b);color:#fff;
   border:1px solid #1a4f95;border-radius:15px;padding:17px 16px;
   font-size:19px;font-weight:800;letter-spacing:.005em;line-height:1.35;
-  box-shadow:0 18px 30px -18px rgba(31,95,174,.9),inset 0 1px 0 rgba(255,255,255,.2);
+  box-shadow:0 12px 24px -18px rgba(31,95,174,.9);
   transition:transform .15s ease,box-shadow .15s ease;
 }
 .cbtn:hover{transform:translateY(-1px)}
@@ -426,10 +408,9 @@ footer .more a{color:#9fc8ff;font-weight:800;text-decoration:none;border-bottom:
 /* ============ STICKY CTA ============ */
 .sticky-cta{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
-  background:rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+  background:rgba(255,255,255,.97);
   border-top:1px solid rgba(15,39,71,.08);
-  box-shadow:0 -18px 40px -26px rgba(6,20,38,.55);
+  box-shadow:0 -10px 24px -20px rgba(6,20,38,.55);
   padding:10px 14px calc(10px + env(safe-area-inset-bottom));
 }
 .sticky-cta .inner{max-width:780px;margin:0 auto;display:flex;gap:8px}
@@ -438,7 +419,7 @@ footer .more a{color:#9fc8ff;font-weight:800;text-decoration:none;border-bottom:
   font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em;
 }
 .sticky-cta .call{background:linear-gradient(180deg,#2f74c9,#1b539b);color:#fff;
-  box-shadow:0 10px 20px -12px rgba(31,95,174,.9),inset 0 1px 0 rgba(255,255,255,.2)}
+  box-shadow:0 8px 16px -12px rgba(31,95,174,.9)}
 .sticky-cta .kakao{background:linear-gradient(180deg,#ffe83f,#fee500);color:#3c1e1e}
 
 /* 넓은 화면에서도 한 줄 세로 배치 유지 — 다단으로 바꾸지 않습니다 */
@@ -460,7 +441,7 @@ footer .more a{color:#9fc8ff;font-weight:800;text-decoration:none;border-bottom:
   .brand-role{display:block}
   /* 데스크톱은 핸드폰 목업을 키워 카드 안을 꽉 차게 — 배치는 그대로 1열 */
   .phone{width:336px;border-radius:46px;padding:11px;
-    box-shadow:0 30px 60px -26px rgba(7,24,44,.7),0 2px 0 rgba(255,255,255,.14) inset,0 0 0 1px rgba(7,24,44,.5),0 40px 90px -40px rgba(47,116,201,.55)}
+    box-shadow:0 24px 48px -26px rgba(7,24,44,.7),0 0 0 1px rgba(7,24,44,.5)}
   .phone::before{width:74px;height:6px;top:18px}
   .screen{width:314px;height:628px;border-radius:35px}
   .screen iframe{transform:scale(.805)}
@@ -488,14 +469,13 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 <section class="hero">
   <div class="wrap">
     <div class="brand">
-      <img class="brand-mark" src="img/brand-icon-flat-512.png" alt="탑신디 TOPSYNDI 로고" width="42" height="42">
       <span class="brand-txt"><span class="en">TOPSYNDI</span><span class="dot" aria-hidden="true"></span><span class="ko">탑신디</span></span>
       <span class="brand-role">소상공인 · 자영업자 맞춤 제작</span>
     </div>
 
     <p class="kicker"><span>소상공인·자영업자를 위한</span><span>QR 모바일 가게 페이지 제작</span></p>
 
-    <h1>사장님 대신 일하는<br><span class="hl">QR 가게판</span></h1>
+    <h1>사장님 대신 일하는<br><span class="hl">QR 안내판</span></h1>
 
     <p class="hero-lead">가격 묻는 전화, 외국인 손님 응대<br><b>QR 한 장이 대신합니다</b></p>
     <p class="hero-note">해운대 네일숍 실제 납품 페이지입니다. 한국어 · English · 中文 · 日本語</p>
@@ -537,7 +517,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
             <li>WhatsApp 예약 버튼</li>
           </ul>
         </div>
-        <div class="qrbox"><img src="qr/nailtree.png" alt="네일트리 QR" width="86" height="86"><div><b>QR로 바로 열기</b><span>휴대폰 카메라로 이 QR을 찍어 보세요.</span></div></div>
+        <div class="qrbox"><img src="qr/nailtree.png" alt="네일트리 QR" width="86" height="86" loading="lazy" decoding="async"><div><b>QR로 바로 열기</b><span>휴대폰 카메라로 이 QR을 찍어 보세요.</span></div></div>
         <div class="actions">
           <a class="btn main" href="http://nailtree.co.kr" target="_blank" rel="noopener">네일트리 페이지 열기</a>
         </div>
@@ -556,7 +536,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
             <li>가상 상호 · 가상 연락처로 만든 <b>샘플</b></li>
           </ul>
         </div>
-        <div class="qrbox"><img src="qr/happyus.png" alt="라온헤어 샘플 QR" width="86" height="86"><div><b>QR로 바로 열기</b><span>휴대폰 카메라로 이 QR을 찍어 보세요.</span></div></div>
+        <div class="qrbox"><img src="qr/happyus.png" alt="라온헤어 샘플 QR" width="86" height="86" loading="lazy" decoding="async"><div><b>QR로 바로 열기</b><span>휴대폰 카메라로 이 QR을 찍어 보세요.</span></div></div>
         <div class="actions">
           <a class="btn main" href="./happyus/" target="_blank" rel="noopener">샘플 열기</a>
         </div>
@@ -575,7 +555,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
             <li>가상 상호 · 가상 연락처로 만든 <b>샘플</b></li>
           </ul>
         </div>
-        <div class="qrbox"><img src="qr/yangkochi.png" alt="은하양꼬치 샘플 QR" width="86" height="86"><div><b>QR로 바로 열기</b><span>휴대폰 카메라로 이 QR을 찍어 보세요.</span></div></div>
+        <div class="qrbox"><img src="qr/yangkochi.png" alt="은하양꼬치 샘플 QR" width="86" height="86" loading="lazy" decoding="async"><div><b>QR로 바로 열기</b><span>휴대폰 카메라로 이 QR을 찍어 보세요.</span></div></div>
         <div class="actions">
           <a class="btn main" href="./yangkochi/" target="_blank" rel="noopener">샘플 열기</a>
         </div>
@@ -592,17 +572,17 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
     </div>
     <div class="shots">
       <figure class="shot">
-        <img src="img/store-qr-entrance.jpg" alt="가게 입구 유리에 붙은 가격표 QR 안내판과 명함통" loading="lazy" width="900" height="1200">
+        <img src="img/store-qr-entrance.jpg" alt="가게 입구 유리에 붙은 가격표 QR 안내판과 명함통" loading="lazy" decoding="async" width="720" height="960">
         <figcaption class="cap"><em>입구 · 카운터</em><b>입구용 QR 스티커</b>
           <span>문 앞·카운터에 붙여 두면 손님이 바로 확인합니다.</span></figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/store-qr-wifi.jpg" alt="매장 안내 데스크 위의 와이파이 자동접속 QR 스탠드" loading="lazy" width="900" height="1200">
+        <img src="img/store-qr-wifi.jpg" alt="매장 안내 데스크 위의 와이파이 자동접속 QR 스탠드" loading="lazy" decoding="async" width="720" height="960">
         <figcaption class="cap"><em>매장 안내데스크</em><b>매장용 QR · 와이파이</b>
           <span>스캔 한 번이면 자동 접속됩니다.</span></figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/store-qr-review.jpg" alt="테이블 위의 네이버 영수증 리뷰 QR 스탠드" loading="lazy" width="900" height="1200">
+        <img src="img/store-qr-review.jpg" alt="테이블 위의 네이버 영수증 리뷰 QR 스탠드" loading="lazy" decoding="async" width="720" height="960">
         <figcaption class="cap"><em>테이블</em><b>매장용 QR · 네이버 리뷰</b>
           <span>테이블에 두면 바로 리뷰로 이동합니다.</span></figcaption>
       </figure>
@@ -770,7 +750,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 
 <footer>
   <div class="wrap">
-    <div class="mark"><img src="img/brand-icon-flat-512.png" alt="" width="28" height="28">탑신디 · TOPSYNDI</div>
+    <div class="mark"><img src="favicon-48x48.png" alt="" width="28" height="28" loading="lazy" decoding="async">탑신디 · TOPSYNDI</div>
     <p class="biz">상호 탑신디 · 대표자 주희영 · 사업자등록번호 <span class="nw">510-27-02837</span></p>
     <p class="biz">부산 해운대구 구남로18번길, 408호 (우동, 해운대비치오피스텔)</p>
     <p class="biz">전화 <a href="tel:0514620045">051-462-0045</a> · <a href="tel:01035642312">010-3564-2312</a></p>
