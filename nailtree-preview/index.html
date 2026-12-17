@@ -434,7 +434,7 @@ function galRender(){
     const cap = nm(g.cap);
     const pos = g.pos ? ` style="object-position:${g.pos}"` : "";
     const inner = g.src
-      ? `<img src="${g.src}" alt="${cap}"${pos}>`
+      ? `<img src="${g.src}" alt="${cap}" loading="lazy" decoding="async"${pos}>`
       : `<span class="ph">+</span>`;
     return `<button class="gal-item" data-g="${i}" aria-label="${cap}">${inner}<em>${cap}</em></button>`;
   }).join("");
