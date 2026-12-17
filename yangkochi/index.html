@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#071426">
+<title>은하양꼬치 &amp; 마라훠궈 · 메뉴</title>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-400.woff2') format('woff2'),url('fonts/pretendard-400.woff') format('woff'),url('fonts/pretendard-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-700.woff2') format('woff2'),url('fonts/pretendard-700.woff') format('woff'),url('fonts/pretendard-700.ttf') format('truetype');font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Black Han Sans';src:url('fonts/blackhansans.woff2') format('woff2'),url('fonts/blackhansans.woff') format('woff'),url('fonts/blackhansans.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#071426; --panel:#0d2340; --panel-2:#102a4c; --line:rgba(255,255,255,.13);
+  --ink:#f2f6fc; --ink2:#a6bad4; --blue:#2f7fe0; --blue-l:#6fa9ea; --fire:#ff7a3d; --gold:#f3b94c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:18px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.topbar{background:var(--blue);color:#fff;text-align:center;font-size:12px;letter-spacing:.12em;padding:9px 12px;font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+.lang{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:16px 0 0}
+.lang button{font:700 13px/1 Pretendard,sans-serif;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  color:var(--ink2);padding:9px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#0b1f38}
+
+/* hero */
+.hero{padding:22px 0 0;text-align:center}
+.kicker{font-size:12px;letter-spacing:.26em;color:var(--gold);font-weight:700}
+h1{
+  font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;
+  font-size:clamp(31px,9.6vw,44px);line-height:1.16;margin:12px 0 0;letter-spacing:-.01em;
+  color:#fff;
+}
+h1 .amp{color:var(--fire)}
+.tagline{font-size:18px;font-weight:700;color:#dfe9f8;margin:14px 0 0;line-height:1.45}
+.sub{font-size:14px;color:var(--ink2);margin:7px 0 0}
+.cta{display:flex;gap:9px;margin:20px 0 0}
+.cta a{flex:1;text-align:center;text-decoration:none;padding:17px 10px;border-radius:14px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.cta .tel{background:var(--fire);color:#2a0d00;box-shadow:0 8px 22px rgba(255,122,61,.28)}
+.cta .map{background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff}
+
+.photo{position:relative;margin:20px -20px 0;overflow:hidden}
+.photo img{display:block;width:100%;height:min(58vw,360px);object-fit:cover;object-position:50% 50%;filter:brightness(1.07) saturate(1.04)}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;font-size:12px;color:#dbe6f5;
+  padding:30px 18px 10px;background:linear-gradient(to top,rgba(7,20,38,.92),rgba(7,20,38,0))}
+
+.promise{display:flex;gap:8px;margin:20px 0 0;padding:0;list-style:none;flex-wrap:wrap;justify-content:center}
+.promise li{font-size:14.5px;font-weight:800;color:#eaf3ff;background:rgba(47,127,224,.18);
+  border:1px solid rgba(111,169,234,.35);border-radius:10px;padding:9px 12px}
+.promise li::before{content:"✓ ";color:var(--blue-l);font-weight:800}
+.promise-note{text-align:center;font-size:13px;color:var(--ink2);margin:9px 0 0}
+
+.info{margin:26px 0 0;border-top:2px solid var(--blue)}
+.info .row{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.info .ic{flex:0 0 auto;width:25px;height:25px;margin-top:1px;color:var(--blue-l)}
+.info .ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.info .k{font-size:12px;letter-spacing:.1em;color:var(--ink2);font-weight:700}
+.info .v{font-size:17.5px;font-weight:800;color:#fff;line-height:1.45;margin-top:2px;font-variant-numeric:tabular-nums}
+.info .v a{text-decoration:none}
+.info .s{font-size:13.5px;color:var(--ink2);margin-top:2px}
+
+.tabs{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;
+  margin:26px -20px 0;padding:12px 20px;background:rgba(7,20,38,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;font-size:15px;font-weight:800;color:#c7d7ea;
+  border:1px solid var(--line);border-radius:999px;padding:9px 15px;display:flex;align-items:baseline;gap:6px}
+.tabs a b{font-size:10px;color:var(--gold);letter-spacing:.04em}
+.tabs a[aria-current="true"]{background:#fff;border-color:#fff;color:#0b1f38}
+.tabs a[aria-current="true"] b{color:var(--fire)}
+
+.sections{padding-top:6px}
+section[data-sec]{scroll-margin-top:64px;padding-top:30px}
+.sec-h{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--gold)}
+.sec-h h2{font-size:23px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.sec-h .en{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.sec-note{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.items{margin-top:4px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .head{display:flex;align-items:baseline;gap:12px}
+.item .n{font-size:19.5px;font-weight:800;letter-spacing:-.015em;color:#fff}
+.item .p{font-family:'Black Han Sans',Pretendard,sans-serif;font-size:21px;margin-left:auto;
+  white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--gold);letter-spacing:0}
+.item .d{font-size:14px;color:var(--ink2);margin-top:5px}
+.item.pick .n::after{content:" HOT";font-size:10px;letter-spacing:.12em;color:#2a0d00;background:var(--fire);
+  padding:2px 6px;border-radius:6px;margin-left:7px;vertical-align:2px;font-weight:800}
+.menu-note{margin:24px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:15px 16px;font-size:14.5px;color:#cfdcee;line-height:1.55}
+
+.gal-sec{padding-top:34px}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gal-item{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);
+  padding:0;cursor:pointer;display:block;font-family:inherit;text-align:left}
+.gal-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.gal-item:first-child{grid-column:1 / -1}
+.gal-item:first-child img{aspect-ratio:4/3}
+.gal-item em{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:13px;color:#fff;
+  padding:22px 12px 9px;background:linear-gradient(to top,rgba(5,15,28,.94),rgba(5,15,28,0))}
+.gal-credit{font-size:11.5px;color:#7f94ad;margin:10px 0 0}
+
+.viewer{position:fixed;inset:0;z-index:60;background:rgba(4,10,20,.96);display:none;align-items:center;justify-content:center;padding:20px}
+.viewer.open{display:flex}
+.viewer img{max-width:100%;max-height:78vh;border-radius:12px}
+.vclose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;cursor:pointer}
+
+.feats{padding-top:34px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:14.5px;font-weight:700;color:#dbe8f8;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);border-radius:10px;padding:9px 12px}
+
+.loc{padding-top:34px}
+.loc-card{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);
+  border-radius:18px;padding:22px 20px;margin-top:14px}
+.loc-walk{font-size:14px;color:var(--blue-l);font-weight:700}
+.loc-big{font-family:'Black Han Sans',Pretendard,sans-serif;font-size:clamp(26px,7.4vw,32px);line-height:1.25;
+  margin:6px 0 0;color:#fff}
+.loc-addr{font-size:15px;color:#cfdcee;margin:14px 0 0;line-height:1.55}
+.loc-note{font-size:13.5px;color:var(--ink2);margin:10px 0 0;line-height:1.5}
+.map-btns{display:flex;gap:8px;margin:16px 0 0}
+.map-btns a{flex:1;text-align:center;text-decoration:none;font-size:15px;font-weight:800;
+  background:#fff;color:#0b1f38;border-radius:12px;padding:13px 8px}
+.map-btns a.kakao{background:#fee500;color:#3c1e1e}
+
+.hours{padding-top:34px}
+.hours-table{margin-top:14px;border-top:2px solid var(--gold)}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.hrow .d{font-weight:800;color:#fff}
+.hrow .t{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:800}
+.hours-warn{margin:16px 0 0;background:rgba(255,122,61,.1);border:1px solid rgba(255,122,61,.35);
+  border-radius:12px;padding:13px 15px;font-size:13.5px;color:#ffd3bd;line-height:1.55}
+
+footer{margin:34px 0 0;padding:22px 0 8px;border-top:1px solid var(--line);text-align:center}
+footer .mark{font-size:12px;letter-spacing:.14em;font-weight:800;color:#dce8f7}
+footer .disc{font-size:12.5px;color:var(--ink2);margin:8px 0 0;line-height:1.6}
+footer .src{font-size:11.5px;color:#7f94ad;margin:10px 0 0;line-height:1.55}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(7,20,38,.95);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .inner{max-width:560px;margin:0 auto;display:flex;gap:8px}
+.bar a{flex:1;text-align:center;text-decoration:none;padding:15px 8px;border-radius:13px;font-size:16px;font-weight:800}
+.bar .b1{background:var(--fire);color:#2a0d00}
+.bar .b2{background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff}
+
+@media (min-width:760px){
+  .wrap{max-width:680px}
+  h1{font-size:50px}
+  .gal-grid{grid-template-columns:repeat(3,1fr)}
+  .gal-item:first-child{grid-column:auto}
+  .gal-item:first-child img{aspect-ratio:1}
+  .bar .inner{max-width:680px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span data-i="badge">가상 샘플</span> · <span data-i="topbar">탑신디 모바일 가게 페이지</span></div>
+
+<div class="wrap">
+  <nav class="lang" role="group" aria-label="Language">
+    <button data-lang="ko" aria-pressed="true">한국어</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+    <button data-lang="zh" aria-pressed="false">中文</button>
+    <button data-lang="ja" aria-pressed="false">日本語</button>
+  </nav>
+
+  <header class="hero">
+    <p class="kicker">HAEUNDAE · LAMB SKEWERS &amp; MALA</p>
+    <h1 data-i="name">은하양꼬치<br><span class="amp">&amp;</span> 마라훠궈</h1>
+    <p class="tagline" data-i="tagline">숯불 양꼬치와 마라훠궈를 한자리에서</p>
+    <p class="sub" data-i="sub">해운대 식당 · 가상 샘플 페이지</p>
+    <div class="cta">
+      <a class="tel" href="tel:0510000000" data-i="ctaTel">전화하기</a>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80%EC%97%AD" target="_blank" rel="noopener" data-i="ctaMap">지도</a>
+    </div>
+  </header>
+
+  <div class="photo">
+    <img src="photos/hero-grill.jpg" alt="숯불 회전 화로에 올린 양꼬치">
+    <span class="cap" data-i="heroCap">숯불 회전 화로 양꼬치</span>
+  </div>
+
+  <ul class="promise">
+    <li data-i="p1">설치 없음</li>
+    <li data-i="p2">로그인 없음</li>
+    <li data-i="p3">가입 없음</li>
+  </ul>
+  <p class="promise-note" data-i="pnote">QR만 찍으면 바로 열립니다</p>
+
+  <div class="info">
+    <div class="row">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2"/></svg></span>
+      <div><div class="k" data-i="k_hours">영업시간</div><div class="v" data-i="v_hours">월~목 11:30~23:00 · 금~일 11:30~24:00</div><div class="s" data-i="s_hours">라스트 오더는 마감 30분 전입니다</div></div>
+    </div>
+    <div class="row">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s6.4-5.6 6.4-10.4A6.4 6.4 0 0 0 5.6 10.6C5.6 15.4 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.1"/></svg></span>
+      <div><div class="k" data-i="k_walk">오시는 길</div><div class="v" data-i="v_walk">해운대역 도보 3분</div><div class="s" data-i="s_walk">해운대역 인근 상가 2층 (예시 주소)</div></div>
+    </div>
+    <div class="row">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M6.4 3.6h3l1.5 3.8-2 1.4a10 10 0 0 0 5.9 5.9l1.4-2 3.8 1.5v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.4 5.8a2 2 0 0 1 2-2.2Z"/></svg></span>
+      <div><div class="k" data-i="k_tel">전화</div><div class="v"><a href="tel:0510000000">051-000-0000</a></div><div class="s" data-i="s_tel">샘플 번호입니다 · 예약 · 단체 문의</div></div>
+    </div>
+    <div class="row">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M7 7V5.4h10V7M2.6 12h18.8"/></svg></span>
+      <div><div class="k" data-i="k_park">주차</div><div class="v" data-i="v_park">주차 없음</div><div class="s" data-i="s_park">가게 전용 주차 공간이 없습니다</div></div>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Menu sections">
+    <a href="#grill"><b>01</b><span data-i="tab_grill">양꼬치 · 구이</span></a>
+    <a href="#mala"><b>02</b><span data-i="tab_mala">마라</span></a>
+    <a href="#dish"><b>03</b><span data-i="tab_dish">요리</span></a>
+    <a href="#set"><b>04</b><span data-i="tab_set">세트</span></a>
+  </nav>
+
+  <main class="sections" id="sections"></main>
+
+  <p class="menu-note" data-i="menuNote">가격은 공개된 후기와 메뉴판을 참고해 정리했습니다. 바뀔 수 있으니 방문 전에 확인하세요.</p>
+
+  <section class="gal-sec">
+    <div class="sec-h"><h2 data-i="gal_h">사진</h2><span class="en">GALLERY</span></div>
+    <div class="gal-grid" id="gal">
+      <button class="gal-item" data-img="photos/mala.jpg" data-cap="cap1"><img src="photos/mala.jpg" alt=""><em data-i="cap1">마라훠궈</em></button>
+      <button class="gal-item" data-img="photos/table.jpg" data-cap="cap2"><img src="photos/table.jpg" alt=""><em data-i="cap2">숯불 양꼬치 상차림</em></button>
+      <button class="gal-item" data-img="photos/dish.jpg" data-cap="cap3"><img src="photos/dish.jpg" alt=""><em data-i="cap3">요리</em></button>
+    </div>
+    <p class="gal-credit" data-i="galCredit">사진: 샘플용으로 준비한 이미지 (실제 매장 사진이 아닙니다)</p>
+  </section>
+
+  <section class="feats">
+    <div class="sec-h"><h2 data-i="feat_h">가게 특징</h2><span class="en">GOOD TO KNOW</span></div>
+    <div class="chips">
+      <span data-i="f1">숯불 회전 화로</span>
+      <span data-i="f2">마라훠궈 셀프바</span>
+      <span data-i="f3">서빙 로봇</span>
+      <span data-i="f4">단체석</span>
+      <span data-i="f5">예약 가능</span>
+      <span data-i="f6">배달 가능</span>
+      <span data-i="f7">중국 현지인 운영</span>
+      <span data-i="f8">주차 없음</span>
+    </div>
+  </section>
+
+  <section class="loc">
+    <div class="sec-h"><h2 data-i="loc_h">오시는 길</h2><span class="en">ACCESS</span></div>
+    <div class="loc-card">
+      <div class="loc-walk" data-i="loc_walk">해운대역에서</div>
+      <p class="loc-big" data-i="loc_big">걸어서 3분</p>
+      <p class="loc-addr" data-i="loc_addr">부산 해운대구 ○○로 00, 2층<br>(샘플 예시 주소)</p>
+      <p class="loc-note" data-i="loc_note">샘플이라 지도는 해운대역 기준으로 연결했습니다. 실제 매장 주소로 바꿔 드립니다.</p>
+      <div class="map-btns">
+        <a class="kakao" href="https://map.kakao.com/link/search/%ED%95%B4%EC%9A%B4%EB%8C%80%EC%97%AD" target="_blank" rel="noopener" data-i="mapKakao">카카오맵</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80%EC%97%AD" target="_blank" rel="noopener" data-i="mapGoogle">구글 지도</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours">
+    <div class="sec-h"><h2 data-i="hours_h">영업시간</h2><span class="en">HOURS</span></div>
+    <div class="hours-table">
+      <div class="hrow"><span class="d" data-i="h1">월 ~ 목</span><span class="t">11:30 – 23:00</span></div>
+      <div class="hrow"><span class="d" data-i="h2">금 ~ 일</span><span class="t">11:30 – 24:00</span></div>
+      <div class="hrow"><span class="d" data-i="h3">라스트 오더</span><span class="t">마감 30분 전</span></div>
+    </div>
+    <p class="sec-note" data-i="hoursWarn">샘플 예시 시간입니다. 실제 영업시간으로 바꿔 드립니다.</p>
+  </section>
+
+  <footer>
+    <div class="mark" data-i="foot">탑신디 제작 가상 샘플 · 실제 매장 정보가 아닙니다</div>
+    <p class="disc" data-i="disc">이 페이지는 실제 가게가 아닌 가상의 가게로 만든 샘플입니다.</p>
+    <p class="src" data-i="src">상호·주소·연락처·영업시간·사진은 모두 예시로 만든 가상 정보입니다.</p>
+  </footer>
+</div>
+
+<div class="viewer" id="viewer" aria-hidden="true">
+  <button class="vclose" id="vclose" aria-label="닫기">×</button>
+  <div style="text-align:center"><img id="vimg" alt=""><p id="vcap" style="color:#dbe6f5;font-size:14px;margin:12px 0 0"></p></div>
+</div>
+
+<div class="bar"><div class="inner">
+  <a class="b1" href="tel:0510000000" data-i="barTel">전화하기</a>
+  <a class="b2" href="https://www.google.com/maps/search/?api=1&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80%EC%97%AD" target="_blank" rel="noopener" data-i="barMap">지도 보기</a>
+</div></div>
+
+<script>
+var T = {
+  ko:{badge:"가상 샘플",topbar:"탑신디 모바일 가게 페이지",
+      name:"은하양꼬치<br><span class=\"amp\">&amp;</span> 마라훠궈",tagline:"숯불 양꼬치와 마라훠궈를 한자리에서",
+      sub:"해운대 식당 · 가상 샘플 페이지",ctaTel:"전화하기",ctaMap:"지도",
+      heroCap:"숯불 회전 화로 양꼬치",p1:"설치 없음",p2:"로그인 없음",p3:"가입 없음",
+      pnote:"QR만 찍으면 바로 열립니다",k_hours:"영업시간",v_hours:"월~목 11:30~23:00 · 금~일 11:30~24:00",
+      s_hours:"라스트 오더는 마감 30분 전입니다",k_walk:"오시는 길",v_walk:"해운대역 도보 3분",
+      s_walk:"해운대역 인근 상가 2층 (예시 주소)",k_tel:"전화",s_tel:"샘플 번호입니다 · 예약 · 단체 문의",k_park:"주차",v_park:"주차 없음",
+      s_park:"가게 전용 주차 공간이 없습니다",tab_grill:"양꼬치 · 구이",tab_mala:"마라",tab_dish:"요리",tab_set:"세트",
+      menuNote:"가격은 매장에서 정한 값을 그대로 넣습니다. 이 샘플의 가격은 예시입니다.",
+      gal_h:"사진",cap1:"마라훠궈",cap2:"숯불 양꼬치 상차림",cap3:"요리",
+      galCredit:"사진: 샘플용으로 준비한 이미지 (실제 매장 사진이 아닙니다)",feat_h:"가게 특징",
+      f1:"숯불 회전 화로",f2:"마라훠궈 셀프바",f3:"서빙 로봇",f4:"단체석",f5:"예약 가능",f6:"배달 가능",f7:"중국 현지인 운영",f8:"주차 없음",
+      loc_h:"오시는 길",loc_walk:"해운대역에서",loc_big:"걸어서 3분",
+      loc_addr:"부산 해운대구 ○○로 00, 2층<br>(샘플 예시 주소)",
+      loc_note:"샘플이라 지도는 해운대역 기준으로 연결했습니다. 실제 매장 주소로 바꿔 드립니다.",
+      mapKakao:"카카오맵",mapGoogle:"구글 지도",hours_h:"영업시간",h1:"월 ~ 목",h2:"금 ~ 일",h3:"라스트 오더",
+      hoursWarn:"샘플 예시 시간입니다. 실제 영업시간으로 바꿔 드립니다.",
+      foot:"탑신디 제작 가상 샘플 · 실제 매장 정보가 아닙니다",
+      disc:"이 페이지는 실제 가게가 아닌 가상의 가게로 만든 샘플입니다.",
+      src:"상호·주소·연락처·영업시간·사진은 모두 예시로 만든 가상 정보입니다.",
+      barTel:"전화하기",barMap:"지도 보기",ask:"매장 문의",rangeUnit:"원대",market:"시가"},
+  en:{badge:"SAMPLE",topbar:"Topsindi mobile shop page",
+      name:"Eunha Lamb Skewers<br><span class=\"amp\">&amp;</span> Mala Hot Pot",tagline:"Charcoal lamb skewers and mala hot pot under one roof",
+      sub:"Haeundae restaurant · fictional sample page",ctaTel:"Call",ctaMap:"Map",
+      heroCap:"Lamb skewers on the charcoal grill",p1:"No install",p2:"No login",p3:"No sign-up",
+      pnote:"Scan the QR and the page opens",k_hours:"Hours",v_hours:"Mon–Thu 11:30–23:00 · Fri–Sun 11:30–24:00",
+      s_hours:"Last order 30 minutes before closing",k_walk:"Getting here",v_walk:"3 min walk from Haeundae Stn.",
+      s_walk:"Near Haeundae Station, 2F (sample address)",k_tel:"Phone",s_tel:"Sample number · bookings and groups",k_park:"Parking",v_park:"No parking",
+      s_park:"The shop has no parking space",tab_grill:"Skewers & Grill",tab_mala:"Mala",tab_dish:"Dishes",tab_set:"Sets",
+      menuNote:"Prices are entered as the shop sets them. The prices in this sample are examples.",
+      gal_h:"Photos",cap1:"Mala hot pot",cap2:"Skewers at the table",cap3:"Dishes",
+      galCredit:"Photos: sample images (not the real shop's photos)",feat_h:"Good to know",
+      f1:"Charcoal rotisserie grill",f2:"Mala sauce self-bar",f3:"Serving robot",f4:"Group seating",f5:"Reservations",f6:"Delivery",f7:"Run by Chinese owners",f8:"No parking",
+      loc_h:"Getting here",loc_walk:"From Haeundae Station",loc_big:"3 minutes on foot",
+      loc_addr:"○○-ro 00, Haeundae-gu, Busan, 2F<br>(sample address)",
+      loc_note:"This is a sample, so the map opens Haeundae Station. Your shop's address goes here.",
+      mapKakao:"Kakao Map",mapGoogle:"Google Maps",hours_h:"Hours",h1:"Mon – Thu",h2:"Fri – Sun",h3:"Last order",
+      hoursWarn:"Sample hours. Your shop's real hours go here.",
+      foot:"Topsindi fictional sample · not a real shop",
+      disc:"This page is a sample built for a fictional shop.",
+      src:"Name, address, phone, hours and photos are all sample data.",
+      barTel:"Call",barMap:"Map",ask:"Ask in shop",rangeUnit:"range",market:"Market price"},
+  zh:{badge:"虚拟示例",topbar:"Topsindi 手机店铺页面",
+      name:"银河羊肉串<br><span class=\"amp\">&amp;</span> 麻辣火锅",tagline:"炭火羊肉串和麻辣火锅，一家就能吃到",
+      sub:"海云台餐厅 · 虚拟示例页面",ctaTel:"打电话",ctaMap:"地图",
+      heroCap:"炭火羊肉串",p1:"免安装",p2:"免登录",p3:"免注册",
+      pnote:"扫一下二维码就直接打开",k_hours:"营业时间",v_hours:"周一~周四 11:30~23:00 · 周五~周日 11:30~24:00",
+      s_hours:"最后点单在关门前30分钟",k_walk:"交通",v_walk:"海云台站步行3分钟",
+      s_walk:"海云台站附近商铺2楼（示例地址）",k_tel:"电话",s_tel:"示例号码 · 预约 · 团体咨询",k_park:"停车",v_park:"无停车位",
+      s_park:"店里没有专用停车位",tab_grill:"羊肉串 · 烧烤",tab_mala:"麻辣",tab_dish:"菜品",tab_set:"套餐",
+      menuNote:"价格按店里定的原样填写。这份示例中的价格是示例。",
+      gal_h:"照片",cap1:"麻辣火锅",cap2:"炭火羊肉串",cap3:"菜品",
+      galCredit:"照片：示例用图片（不是真实店铺的照片）",feat_h:"店内特色",
+      f1:"炭火旋转烤炉",f2:"麻辣火锅自助台",f3:"送餐机器人",f4:"团体座位",f5:"可预约",f6:"可外卖",f7:"中国老板经营",f8:"无停车位",
+      loc_h:"交通",loc_walk:"从海云台站",loc_big:"步行3分钟",
+      loc_addr:"釜山海云台区 ○○路 00，2楼<br>（示例地址）",
+      loc_note:"因为是示例，地图按海云台站连接。会上换成店里真实的地址。",
+      mapKakao:"Kakao地图",mapGoogle:"谷歌地图",hours_h:"营业时间",h1:"周一 ~ 周四",h2:"周五 ~ 周日",h3:"最后点单",
+      hoursWarn:"这是示例时间，会换成店里真实的营业时间。",
+      foot:"Topsindi 制作虚拟示例 · 并非真实店铺",
+      disc:"本页是为虚拟店铺制作的示例页面。",
+      src:"店名、地址、电话、营业时间、照片都是示例信息。",
+      barTel:"打电话",barMap:"地图",ask:"店内咨询",rangeUnit:"左右",market:"时价"},
+  ja:{badge:"架空サンプル",topbar:"Topsindi モバイル店舗ページ",
+      name:"銀河ラム串<br><span class=\"amp\">&amp;</span> 麻辣火鍋",tagline:"炭火ラム串と麻辣火鍋が一つの席で",
+      sub:"海雲台の飲食店 · 架空サンプルページ",ctaTel:"電話する",ctaMap:"地図",
+      heroCap:"炭火グリルのラム串",p1:"インストール不要",p2:"ログイン不要",p3:"会員登録不要",
+      pnote:"QRを読み取るだけで開きます",k_hours:"営業時間",v_hours:"月〜木 11:30〜23:00 · 金〜日 11:30〜24:00",
+      s_hours:"ラストオーダーは閉店30分前",k_walk:"アクセス",v_walk:"海雲台駅から徒歩3分",
+      s_walk:"海雲台駅近くの商業ビル2階（サンプル住所）",k_tel:"電話",s_tel:"サンプルの番号 · 予約・団体の問い合わせ",k_park:"駐車場",v_park:"駐車場なし",
+      s_park:"専用駐車場はありません",tab_grill:"ラム串・焼き物",tab_mala:"麻辣",tab_dish:"一品料理",tab_set:"セット",
+      menuNote:"価格はお店が決めた金額をそのまま入れます。このサンプルの価格は例です。",
+      gal_h:"写真",cap1:"麻辣火鍋",cap2:"炭火ラム串",cap3:"料理",
+      galCredit:"写真：サンプル用の画像（実際の店舗写真ではありません）",feat_h:"お店の特徴",
+      f1:"炭火回転グリル",f2:"麻辣火鍋セルフバー",f3:"配膳ロボット",f4:"団体席",f5:"予約可",f6:"デリバリー可",f7:"中国出身の店主",f8:"駐車場なし",
+      loc_h:"アクセス",loc_walk:"海雲台駅から",loc_big:"徒歩3分",
+      loc_addr:"釜山海雲台区 ○○路 00、2階<br>（サンプル住所）",
+      loc_note:"サンプルのため地図は海雲台駅で開きます。実際の住所に差し替えます。",
+      mapKakao:"Kakaoマップ",mapGoogle:"Googleマップ",hours_h:"営業時間",h1:"月〜木",h2:"金〜日",h3:"ラストオーダー",
+      hoursWarn:"サンプルの時間です。実際の営業時間に差し替えます。",
+      foot:"Topsindi 制作 架空サンプル · 実在の店舗ではありません",
+      disc:"このページは実在しない架空の店舗のために作ったサンプルです。",
+      src:"店名・住所・電話・営業時間・写真はすべてサンプル情報です。",
+      barTel:"電話する",barMap:"地図",ask:"店頭にて",rangeUnit:"台",market:"時価"}
+};
+
+var MENU = [
+  {key:"grill", ko:"양꼬치 · 구이", en:"Skewers & Grill", zh:"羊肉串 · 烧烤", ja:"ラム串・焼き物", en2:"GRILL",
+   note:{ko:"숯불 회전 화로에 올려 직접 굽습니다",en:"Grilled at your table on a charcoal rotisserie.",zh:"在桌上的炭火旋转烤炉上自己烤。",ja:"テーブルの炭火回転グリルで焼きます。"},
+   items:[
+     {ko:"양꼬치",en:"Lamb Skewers",zh:"羊肉串",ja:"ラム串",price:15000,hot:true},
+     {ko:"고급양갈비",en:"Premium Lamb Chops",zh:"高级羊排",ja:"上ラムチョップ",price:30000}
+   ]},
+  {key:"mala", ko:"마라", en:"Mala", zh:"麻辣", ja:"麻辣", en2:"MALA",
+   note:{ko:"맵기는 주문할 때 말씀해 주세요",en:"Tell us your spice level when you order.",zh:"辣度请点单时告诉我们。",ja:"辛さはご注文時にどうぞ。"},
+   items:[
+     {ko:"마라훠궈 무한리필",en:"Mala Hot Pot (all you can eat)",zh:"麻辣火锅自助",ja:"麻辣火鍋 食べ放題",price:19800,hot:true},
+     {ko:"마라탕",en:"Malatang",zh:"麻辣烫",ja:"麻辣湯",price:15000}
+   ]},
+  {key:"dish", ko:"요리", en:"Dishes", zh:"菜品", ja:"一品料理", en2:"DISHES",
+   note:{ko:"중국 현지인이 만드는 요리입니다",en:"Cooked by Chinese owners.",zh:"中国老板亲手做的菜。",ja:"中国出身の店主が作る料理です。"},
+   items:[
+     {ko:"꿔보로우",en:"Guo Bao Rou (sweet & sour pork)",zh:"锅包肉",ja:"鍋包肉",price:"18000-20000"},
+     {ko:"지삼선",en:"Di San Xian (potato, aubergine, pepper)",zh:"地三鲜",ja:"地三鮮",price:"20000+"},
+     {ko:"어향가지",en:"Yu Xiang Aubergine",zh:"鱼香茄子",ja:"魚香茄子",price:"20000+"}
+   ]},
+  {key:"set", ko:"세트", en:"Sets", zh:"套餐", ja:"セット", en2:"SETS",
+   note:{ko:"구성은 매장에 문의해 주세요",en:"Ask the shop what each set includes.",zh:"套餐内容请向店里咨询。",ja:"セット内容はお店にお尋ねください。"},
+   items:[
+     {ko:"세트 A",en:"Set A",zh:"套餐 A",ja:"セット A",price:40000},
+     {ko:"세트 B",en:"Set B",zh:"套餐 B",ja:"セット B",price:50000},
+     {ko:"세트 C",en:"Set C",zh:"套餐 C",ja:"セット C",price:55000},
+     {ko:"세트 D",en:"Set D",zh:"套餐 D",ja:"セット D",price:52000},
+     {ko:"세트 E",en:"Set E",zh:"套餐 E",ja:"セット E",price:70000}
+   ]}
+];
+
+(function(){
+  var langs = ["ko","en","zh","ja"];
+  var lang = "ko";
+  try{ var s = sessionStorage.getItem("qr_lang"); if(s && langs.indexOf(s)>=0) lang = s; }catch(e){}
+  function t(k){ return (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : (T.ko[k] || ""); }
+  function pick(o){ return (o && o[lang] !== undefined && o[lang] !== "") ? o[lang] : (o && o.ko) || ""; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function num(n){ return Number(n).toLocaleString("en-US"); }
+  function money(p){
+    if(typeof p === "number") return (lang === "ko") ? num(p) + "원" : "₩" + num(p);
+    if(typeof p === "string" && p.indexOf("-") > -1){
+      var a = p.split("-");
+      return (lang === "ko") ? num(a[0]) + "~" + num(a[1]) + "원" : "₩" + num(a[0]) + "–" + num(a[1]);
+    }
+    if(typeof p === "string" && p.slice(-1) === "+"){
+      var v = p.slice(0,-1);
+      if(lang === "ko") return num(v) + "원대";
+      if(lang === "zh") return "₩" + num(v) + "左右";
+      if(lang === "ja") return "₩" + num(v) + "台";
+      return "from ₩" + num(v);
+    }
+    return "";
+  }
+
+  function render(){
+    var out = "";
+    MENU.forEach(function(sec){
+      out += '<section id="'+sec.key+'" data-sec><div class="sec-h"><h2>'+esc(pick(sec))+'</h2><span class="en">'+esc(sec.en2)+'</span></div>';
+      out += '<p class="sec-note">'+esc(pick(sec.note))+'</p><div class="items">';
+      sec.items.forEach(function(it){
+        out += '<div class="item'+(it.hot?' pick':'')+'"><div class="head"><span class="n">'+esc(pick(it))+'</span>';
+        out += '<span class="p">'+esc(money(it.price))+'</span></div>';
+        if(it.d) out += '<div class="d">'+esc(pick(it.d))+'</div>';
+        out += '</div>';
+      });
+      out += '</div></section>';
+    });
+    document.getElementById("sections").innerHTML = out;
+  }
+
+  function apply(){
+    document.documentElement.lang = (lang === "zh") ? "zh-Hans" : lang;
+    var els = document.querySelectorAll("[data-i]");
+    for(var i=0;i<els.length;i++){
+      var k = els[i].getAttribute("data-i");
+      var v = T[lang] ? T[lang][k] : null;
+      if(v === undefined || v === null) v = T.ko[k];
+      if(v === undefined || v === null) continue;
+      if(v.indexOf("<br>") > -1 || v.indexOf("&amp;") > -1) els[i].innerHTML = v; else els[i].textContent = v;
+    }
+    var bs = document.querySelectorAll(".lang button");
+    for(var b=0;b<bs.length;b++) bs[b].setAttribute("aria-pressed", String(bs[b].getAttribute("data-lang") === lang));
+    render();
+  }
+
+  var bs = document.querySelectorAll(".lang button");
+  for(var b=0;b<bs.length;b++){
+    bs[b].addEventListener("click", function(){
+      lang = this.getAttribute("data-lang");
+      try{ sessionStorage.setItem("qr_lang", lang); }catch(e){}
+      apply();
+    });
+  }
+  apply();
+
+  var tabs = [].slice.call(document.querySelectorAll(".tabs a"));
+  function spy(){
+    var secs = [].slice.call(document.querySelectorAll("section[data-sec]"));
+    if(!secs.length || !tabs.length) return;
+    var y = window.scrollY + 140, cur = null;
+    for(var i=0;i<secs.length;i++){ if(secs[i].offsetTop <= y) cur = "#" + secs[i].id; }
+    var last = secs[secs.length-1];
+    if(y > last.offsetTop + last.offsetHeight - 120) cur = null;
+    for(var j=0;j<tabs.length;j++) tabs[j].setAttribute("aria-current", (cur && tabs[j].getAttribute("href") === cur) ? "true" : "false");
+  }
+  window.addEventListener("scroll", spy, {passive:true});
+  window.addEventListener("resize", spy);
+  spy();
+
+  /* gallery viewer */
+  var viewer = document.getElementById("viewer"), vimg = document.getElementById("vimg"), vcap = document.getElementById("vcap");
+  var items = [].slice.call(document.querySelectorAll(".gal-item"));
+  items.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      vimg.src = this.getAttribute("data-img");
+      var ck = this.getAttribute("data-cap");
+      vcap.textContent = (T[lang] && T[lang][ck]) || T.ko[ck] || "";
+      viewer.classList.add("open");
+      viewer.setAttribute("aria-hidden","false");
+    });
+  });
+  function close(){ viewer.classList.remove("open"); viewer.setAttribute("aria-hidden","true"); }
+  document.getElementById("vclose").addEventListener("click", close);
+  viewer.addEventListener("click", function(e){ if(e.target === viewer) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+})();
+</script>
+</body>
+</html>
