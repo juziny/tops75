@@ -407,9 +407,7 @@ footer{
   background:linear-gradient(180deg,#0d2342,#07182c);
   color:#b9cde4;padding:clamp(42px,7vw,62px) 0 calc(34px + env(safe-area-inset-bottom));
 }
-footer .mark{display:flex;align-items:center;justify-content:center;gap:9px;
-  font-family:Marcellus,serif;font-size:13px;letter-spacing:.22em;font-weight:400;color:#fff}
-footer .mark img{width:28px;height:28px;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
+footer .mark{display:flex;align-items:center;justify-content:center}
 footer .biz{font-size:14.5px;line-height:1.9;color:#a4bcd6;margin:14px 0 0;text-align:center}
 footer .biz .nw{white-space:nowrap}
 footer .biz:first-of-type{margin-top:16px}
@@ -777,7 +775,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 
 <footer>
   <div class="wrap">
-    <div class="mark"><img src="favicon-48x48.png" alt="" width="28" height="28" loading="lazy" decoding="async">탑신디 · TOPSYNDI</div>
+    <div class="mark"><span class="brand-txt"><span class="en">TOPSYNDI</span><span class="dot" aria-hidden="true"></span><span class="ko">탑신디</span></span></div>
     <p class="biz">상호 탑신디 · 대표자 주희영 · 사업자등록번호 <span class="nw">510-27-02837</span></p>
     <p class="biz">부산 해운대구 구남로18번길, 408호 (우동, 해운대비치오피스텔)</p>
     <p class="biz">전화 <a href="tel:0514620045">051-462-0045</a> · <a href="tel:01035642312">010-3564-2312</a></p>
