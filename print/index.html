@@ -469,6 +469,32 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
 .wrow.h-l{--h:clamp(132px,41vw,168px)}
 .wrow.h-xl{--h:clamp(128px,41vw,166px)}
 
+/* 제작 예시 그리드 (캡션 포함, 라이트박스 확대 지원) */
+.wsgrid{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:7px}
+.wsitem{
+  position:relative;display:flex;flex-direction:column;min-width:0;margin:0;padding:0;
+  background:#fff;border:1px solid #d6e3f4;border-radius:11px;overflow:hidden;cursor:zoom-in;
+  text-align:left;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 2px rgba(9,30,60,.06);transition:transform .16s ease,box-shadow .16s ease;
+}
+.wsitem:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.wsimg{position:relative;display:block;width:100%;aspect-ratio:1/1;background:linear-gradient(180deg,#f3f8fe,#e6effb);overflow:hidden}
+.wsimg picture{display:block;width:100%;height:100%}
+.wsimg img{display:block;width:100%;height:100%;object-fit:cover}
+.wsimg.fit img{object-fit:contain}
+.wsimg::after{content:"⤢";position:absolute;right:5px;bottom:5px;width:20px;height:20px;border-radius:7px;background:rgba(10,28,54,.64);color:#fff;font-size:11px;line-height:20px;text-align:center}
+.wsimg .wno{left:5px;top:5px;height:20px;font-size:11px}
+.wscap{display:block;padding:6px 8px 7px;min-width:0}
+.wscap b{display:block;font-size:12.8px;font-weight:900;line-height:1.32;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.wscap small{display:block;margin-top:1px;font-size:11.2px;font-weight:700;line-height:1.38;color:var(--muted)}
+.wstrip-head-2{margin-top:12px;padding-top:10px;border-top:1px dashed #d3e2f4}
+@media (min-width:600px){
+  .wsgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .wscap{padding:7px 9px 8px}
+  .wscap b{font-size:13.6px}
+  .wscap small{font-size:12px}
+}
+
 /* 확대 보기 (라이트박스) */
 html.lb-open,html.lb-open body{overflow:hidden}
 .lb{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:54px 10px 14px}
@@ -592,7 +618,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
   <header class="pcard-head"><div class="pbar"><span class="pno">01</span><h3>현수막</h3></div><p class="ptag">실내·실외 현수막으로 시선을 사로잡는 홍보 효과</p></header>
 <div class="wstrip">
   <div class="wstrip-head"><p class="wstrip-t">실제 납품 시안 <small>이벤트 · 오픈 배너</small></p><a class="wmore" href="#works">납품 시안 7종 ↑</a></div>
-  <button class="wtile wide" type="button" data-id="sample-banner-open" data-src="/print/img/sample-banner-open.jpg" data-ttl="현수막 제작 예시" data-sub="OPEN EVENT · 실내·실외 현수막" data-alt="OPEN EVENT 현수막 제작 예시" aria-label="현수막 제작 예시 크게 보기"><picture><source srcset="/print/img/sample-banner-open.webp" type="image/webp"><img src="/print/img/sample-banner-open.jpg" alt="OPEN EVENT 현수막 제작 예시" width="1491" height="366" loading="lazy" decoding="async"></picture></button>
+  <button class="wtile wide" type="button" data-id="sample-banner-open" data-src="/print/img/sample-banner-open.jpg" data-ttl="현수막 제작 예시" data-sub="OPEN EVENT · 새로운 시작, 특별한 혜택 · 실내·실외 현수막" data-alt="OPEN EVENT · 새로운 시작, 특별한 혜택 현수막 제작 예시" aria-label="현수막 제작 예시 크게 보기"><picture><source srcset="/print/img/sample-banner-open.webp" type="image/webp"><img src="/print/img/sample-banner-open.jpg" alt="OPEN EVENT · 새로운 시작, 특별한 혜택 현수막 제작 예시" width="1491" height="366" loading="lazy" decoding="async"></picture></button>
   <div class="wrow h-l">
     <button class="wtile" type="button" data-id="work-01" data-no="01" data-src="/print/img/work-01.jpg" data-ttl="네이버 리뷰 이벤트 배너" data-sub="영수증 리뷰 시 스티커 1개 증정 · 네일트리" data-alt="네일트리 네이버 리뷰 이벤트 배너 — 영수증 리뷰 시 스티커 1개 증정" aria-label="네이버 리뷰 이벤트 배너 크게 보기"><picture><source srcset="/print/img/work-01.webp" type="image/webp"><img src="/print/img/work-01.jpg" alt="네일트리 네이버 리뷰 이벤트 배너 — 영수증 리뷰 시 스티커 1개 증정" width="656" height="1082" loading="lazy" decoding="async"></picture></button>
     <button class="wtile" type="button" data-id="work-02" data-no="02" data-src="/print/img/work-02.jpg" data-ttl="네이버 리뷰 이벤트 배너 · 양꼬치" data-sub="리뷰 작성 시 아이스 홍차 1병 증정 · 해운대 양꼬치 &amp; 마라훠궈" data-alt="양꼬치 매장 네이버 리뷰 이벤트 배너 — 리뷰 작성 시 아이스 홍차 1병 증정" aria-label="네이버 리뷰 이벤트 배너 · 양꼬치 크게 보기"><picture><source srcset="/print/img/work-02.webp" type="image/webp"><img src="/print/img/work-02.jpg" alt="양꼬치 매장 네이버 리뷰 이벤트 배너 — 리뷰 작성 시 아이스 홍차 1병 증정" width="660" height="1078" loading="lazy" decoding="async"></picture></button>
@@ -645,12 +671,14 @@ html.lb-open,html.lb-open body{overflow:hidden}
 <article class="pcard" id="paper">
   <header class="pcard-head"><div class="pbar"><span class="pno">03</span><h3>종이 인쇄물</h3></div><p class="ptag">명함, 봉투, 전단지까지 깔끔하고 고급스럽게</p></header>
 <div class="wstrip">
-  <div class="wstrip-head"><p class="wstrip-t">제작 사례 <small>명함·봉투·전단지 · 가격표</small></p><a class="wmore" href="#works">납품 시안 7종 ↑</a></div>
-  <div class="wrow h-m">
-    <button class="wtile" type="button" data-id="sample-paper-card" data-src="/print/img/sample-paper-card.jpg" data-ttl="명함 제작 사례" data-sub="특수지 명함" data-alt="특수지 명함 제작 사례" aria-label="명함 제작 사례 크게 보기"><picture><source srcset="/print/img/sample-paper-card.webp" type="image/webp"><img src="/print/img/sample-paper-card.jpg" alt="특수지 명함 제작 사례" width="465" height="375" loading="lazy" decoding="async"></picture></button>
-    <button class="wtile" type="button" data-id="work-05" data-no="05" data-src="/print/img/work-05.jpg" data-ttl="네일트리 가격표" data-sub="손젤 40,000 · 발젤 50,000 · 네일트리" data-alt="네일트리 가격표 — 손젤 40,000, 발젤 50,000" aria-label="네일트리 가격표 크게 보기"><picture><source srcset="/print/img/work-05.webp" type="image/webp"><img src="/print/img/work-05.jpg" alt="네일트리 가격표 — 손젤 40,000, 발젤 50,000" width="464" height="1100" loading="lazy" decoding="async"></picture></button>
-    <button class="wtile" type="button" data-id="sample-paper-envelope" data-src="/print/img/sample-paper-envelope.jpg" data-ttl="봉투 제작 사례" data-sub="대봉투" data-alt="대봉투 제작 사례" aria-label="봉투 제작 사례 크게 보기"><picture><source srcset="/print/img/sample-paper-envelope.webp" type="image/webp"><img src="/print/img/sample-paper-envelope.jpg" alt="대봉투 제작 사례" width="357" height="327" loading="lazy" decoding="async"></picture></button>
-    <button class="wtile" type="button" data-id="sample-paper-flyer" data-src="/print/img/sample-paper-flyer.jpg" data-ttl="전단지 제작 사례" data-sub="전단지" data-alt="전단지 제작 사례" aria-label="전단지 제작 사례 크게 보기"><picture><source srcset="/print/img/sample-paper-flyer.webp" type="image/webp"><img src="/print/img/sample-paper-flyer.jpg" alt="전단지 제작 사례" width="177" height="195" loading="lazy" decoding="async"></picture></button>
+  <div class="wstrip-head"><p class="wstrip-t">제작 사례 <small>납품작 · 제작 예시</small></p><a class="wmore" href="#works">납품 시안 7종 ↑</a></div>
+  <div class="wsgrid">
+    <button class="wsitem" type="button" data-id="work-05" data-no="05" data-src="/print/img/work-05.jpg" data-ttl="네일트리 가격표" data-sub="실제 납품 · 손젤 40,000 · 발젤 50,000 · 네일트리" data-alt="네일트리 가격표 — 손젤 40,000, 발젤 50,000" aria-label="05 네일트리 가격표 크게 보기"><span class="wsimg fit"><picture><source srcset="/print/img/work-05.webp" type="image/webp"><img src="/print/img/work-05.jpg" alt="네일트리 가격표 — 손젤 40,000, 발젤 50,000" width="464" height="1100" loading="lazy" decoding="async"></picture><span class="wno">05</span></span><span class="wscap"><b>네일트리 가격표</b><small>실제 납품 · 네일트리</small></span></button>
+    <button class="wsitem" type="button" data-id="sample-leaflet" data-src="/print/img/sample-leaflet.jpg" data-ttl="3단 접지 리플렛" data-sub="제작 예시 · 매장 안내 리플렛" data-alt="3단 접지 리플렛 제작 예시 — TOPSYNDI SERVICE GUIDE" aria-label="3단 접지 리플렛 제작 예시 크게 보기"><span class="wsimg"><picture><source srcset="/print/img/sample-leaflet.webp" type="image/webp"><img src="/print/img/sample-leaflet.jpg" alt="3단 접지 리플렛 제작 예시 — TOPSYNDI SERVICE GUIDE" width="1024" height="1024" loading="lazy" decoding="async"></picture></span><span class="wscap"><b>3단 접지 리플렛</b><small>제작 예시 · 매장 안내</small></span></button>
+    <button class="wsitem" type="button" data-id="sample-catalog" data-src="/print/img/sample-catalog.jpg" data-ttl="카탈로그 · 브로슈어" data-sub="제작 예시 · 펼침형 안내 책자" data-alt="카탈로그 브로슈어 제작 예시 — 펼침형 안내 책자" aria-label="카탈로그 브로슈어 제작 예시 크게 보기"><span class="wsimg"><picture><source srcset="/print/img/sample-catalog.webp" type="image/webp"><img src="/print/img/sample-catalog.jpg" alt="카탈로그 브로슈어 제작 예시 — 펼침형 안내 책자" width="1024" height="1024" loading="lazy" decoding="async"></picture></span><span class="wscap"><b>카탈로그 · 브로슈어</b><small>제작 예시 · 안내 책자</small></span></button>
+    <button class="wsitem" type="button" data-id="sample-card-gold" data-src="/print/img/sample-card-gold.jpg" data-ttl="특수지 금박 명함" data-sub="제작 예시 · 블랙 + 골드 패턴" data-alt="특수지 금박 명함 제작 예시 — 블랙 카드에 골드 별 패턴과 TOPSYNDI" aria-label="특수지 금박 명함 제작 예시 크게 보기"><span class="wsimg"><picture><source srcset="/print/img/sample-card-gold.webp" type="image/webp"><img src="/print/img/sample-card-gold.jpg" alt="특수지 금박 명함 제작 예시 — 블랙 카드에 골드 별 패턴과 TOPSYNDI" width="1024" height="1024" loading="lazy" decoding="async"></picture></span><span class="wscap"><b>특수지 금박 명함</b><small>제작 예시 · 블랙+골드</small></span></button>
+    <button class="wsitem" type="button" data-id="sample-card-foil" data-src="/print/img/sample-card-foil.jpg" data-ttl="금박 &amp; 은박 명함" data-sub="제작 예시 · 화이트 종이 금박·은박" data-alt="금박과 은박 명함 제작 예시 — GOLD, SILVER, TOPSYNDI" aria-label="금박과 은박 명함 제작 예시 크게 보기"><span class="wsimg"><picture><source srcset="/print/img/sample-card-foil.webp" type="image/webp"><img src="/print/img/sample-card-foil.jpg" alt="금박과 은박 명함 제작 예시 — GOLD, SILVER, TOPSYNDI" width="1024" height="1024" loading="lazy" decoding="async"></picture></span><span class="wscap"><b>금박 &amp; 은박 명함</b><small>제작 예시 · 금박·은박</small></span></button>
+    <button class="wsitem" type="button" data-id="sample-shopping-bag" data-src="/print/img/sample-shopping-bag.jpg" data-ttl="종이 쇼핑백" data-sub="제작 예시 · 화이트 종이 쇼핑백" data-alt="종이 쇼핑백 제작 예시 — 화이트 쇼핑백에 TOPSYNDI 로고" aria-label="종이 쇼핑백 제작 예시 크게 보기"><span class="wsimg"><picture><source srcset="/print/img/sample-shopping-bag.webp" type="image/webp"><img src="/print/img/sample-shopping-bag.jpg" alt="종이 쇼핑백 제작 예시 — 화이트 쇼핑백에 TOPSYNDI 로고" width="1024" height="1024" loading="lazy" decoding="async"></picture></span><span class="wscap"><b>종이 쇼핑백</b><small>제작 예시 · 종이 쇼핑백</small></span></button>
   </div>
 </div>
 <div class="pgroups">
@@ -731,6 +759,12 @@ html.lb-open,html.lb-open body{overflow:hidden}
     <button class="wtile" type="button" data-id="work-07" data-no="07" data-src="/print/img/work-07.jpg" data-ttl="으뜸+안경 도매가격" data-sub="2층 매장 도매가격 안내 · 으뜸+안경" data-alt="으뜸+안경 도매가격 배너 — 2층 매장 도매가격 안내" aria-label="으뜸+안경 도매가격 크게 보기"><picture><source srcset="/print/img/work-07.webp" type="image/webp"><img src="/print/img/work-07.jpg" alt="으뜸+안경 도매가격 배너 — 2층 매장 도매가격 안내" width="392" height="1098" loading="lazy" decoding="async"></picture></button>
     <button class="wtile" type="button" data-id="sample-stand-cafe" data-src="/print/img/sample-stand-cafe.jpg" data-ttl="배너 거치대 예시 · 카페" data-sub="CAFE OPEN EVENT" data-alt="CAFE OPEN EVENT 배너 거치대 예시" aria-label="배너 거치대 예시 · 카페 크게 보기"><picture><source srcset="/print/img/sample-stand-cafe.webp" type="image/webp"><img src="/print/img/sample-stand-cafe.jpg" alt="CAFE OPEN EVENT 배너 거치대 예시" width="261" height="618" loading="lazy" decoding="async"></picture></button>
     <button class="wtile" type="button" data-id="sample-stand-brunch" data-src="/print/img/sample-stand-brunch.jpg" data-ttl="배너 거치대 예시 · 브런치" data-sub="BRUNCH CAFE" data-alt="BRUNCH CAFE 배너 거치대 예시" aria-label="배너 거치대 예시 · 브런치 크게 보기"><picture><source srcset="/print/img/sample-stand-brunch.webp" type="image/webp"><img src="/print/img/sample-stand-brunch.jpg" alt="BRUNCH CAFE 배너 거치대 예시" width="267" height="621" loading="lazy" decoding="async"></picture></button>
+  </div>
+  <div class="wstrip-head wstrip-head-2"><p class="wstrip-t">미니배너 · 물통배너 · LED배너 <small>제작 예시 — 문의 시 별도 견적</small></p></div>
+  <div class="wsgrid">
+    <button class="wsitem" type="button" data-id="sample-mini-banner" data-src="/print/img/sample-mini-banner.jpg" data-ttl="미니 X배너" data-sub="제작 예시 — 문의 시 별도 견적 · 탁상용 2종" data-alt="탁상용 미니 X배너 제작 예시 2종 — TOPSYNDI, OPEN EVENT, SALE 50% OFF" aria-label="미니 X배너 제작 예시 크게 보기"><span class="wsimg"><picture><source srcset="/print/img/sample-mini-banner.webp" type="image/webp"><img src="/print/img/sample-mini-banner.jpg" alt="탁상용 미니 X배너 제작 예시 2종 — TOPSYNDI, OPEN EVENT, SALE 50% OFF" width="1024" height="1024" loading="lazy" decoding="async"></picture></span><span class="wscap"><b>미니 X배너</b><small>제작 예시 — 문의 시 별도 견적</small></span></button>
+    <button class="wsitem" type="button" data-id="sample-water-banner" data-src="/print/img/sample-water-banner.jpg" data-ttl="물통 배너 · 실외 배너" data-sub="제작 예시 — 문의 시 별도 견적 · 카페·플라워·매장 4종" data-alt="물통 배너 실외 배너 제작 예시 4종 — ICED COFFEE, FLOWER SHOP, GRAND OPEN, NEW MENU" aria-label="물통 배너 제작 예시 크게 보기"><span class="wsimg"><picture><source srcset="/print/img/sample-water-banner.webp" type="image/webp"><img src="/print/img/sample-water-banner.jpg" alt="물통 배너 실외 배너 제작 예시 4종 — ICED COFFEE, FLOWER SHOP, GRAND OPEN, NEW MENU" width="1024" height="1024" loading="lazy" decoding="async"></picture></span><span class="wscap"><b>물통 배너 · 실외 배너</b><small>제작 예시 — 문의 시 별도 견적</small></span></button>
+    <button class="wsitem" type="button" data-id="sample-led-banner" data-src="/print/img/sample-led-banner.jpg" data-ttl="LED 입간판 배너" data-sub="제작 예시 — 문의 시 별도 견적 · CAFE OPEN" data-alt="LED 입간판 배너 제작 예시 — 어두운 벽돌 앞 빛나는 CAFE OPEN 화면" aria-label="LED 입간판 배너 제작 예시 크게 보기"><span class="wsimg"><picture><source srcset="/print/img/sample-led-banner.webp" type="image/webp"><img src="/print/img/sample-led-banner.jpg" alt="LED 입간판 배너 제작 예시 — 어두운 벽돌 앞 빛나는 CAFE OPEN 화면" width="1024" height="1024" loading="lazy" decoding="async"></picture></span><span class="wscap"><b>LED 입간판 배너</b><small>제작 예시 — 문의 시 별도 견적</small></span></button>
   </div>
 </div>
 <p class="punit">단위: 원</p>
