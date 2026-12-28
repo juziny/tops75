@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0a1c36">
 <title>사장님 대신 일하는 QR 안내판</title>
-<meta name="description" content="설치·로그인 없이 QR만 찍으면 4개국어 메뉴·가격·오시는 길·예약까지 한 번에 여는 소상공인 맞춤 QR 안내판. 월 유지비 0원, 탑신디 제작.">
+<meta name="description" content="설치·로그인 없이 QR만 찍으면 4개국어 메뉴·가격·오시는 길·예약까지 한 번에 여는 소상공인 맞춤 QR 안내판. 제작비 10만 원 · 월 유지비 0원 · QR 2종 포함, 탑신디 제작.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="탑신디">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="사장님 대신 일하는 QR 안내판">
-<meta property="og:description" content="설치·로그인 없이 QR만 찍으면 4개국어 메뉴·가격·오시는 길·예약까지 한 번에 여는 소상공인 맞춤 QR 안내판. 월 유지비 0원, 탑신디 제작.">
+<meta property="og:description" content="설치·로그인 없이 QR만 찍으면 4개국어 메뉴·가격·오시는 길·예약까지 한 번에 여는 소상공인 맞춤 QR 안내판. 제작비 10만 원 · 월 유지비 0원 · QR 2종 포함, 탑신디 제작.">
 <meta property="og:url" content="https://tops75.co.kr/">
 <meta property="og:image" content="https://tops75.co.kr/img/og-tops75-scan.jpg">
 <meta property="og:image:secure_url" content="https://tops75.co.kr/img/og-tops75-scan.jpg">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="가게 유리문에 붙은 QR 코드를 스마트폰으로 찍는 여성의 뒷모습 — 탑신디 QR 모바일 가게 페이지">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="사장님 대신 일하는 QR 안내판">
-<meta name="twitter:description" content="설치·로그인 없이 QR만 찍으면 4개국어 메뉴·가격·오시는 길·예약까지 한 번에 여는 소상공인 맞춤 QR 안내판. 월 유지비 0원, 탑신디 제작.">
+<meta name="twitter:description" content="설치·로그인 없이 QR만 찍으면 4개국어 메뉴·가격·오시는 길·예약까지 한 번에 여는 소상공인 맞춤 QR 안내판. 제작비 10만 원 · 월 유지비 0원 · QR 2종 포함, 탑신디 제작.">
 <meta name="twitter:image" content="https://tops75.co.kr/img/og-tops75-scan.jpg">
 <link rel="icon" href="/favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
@@ -115,6 +115,22 @@ h1 .hl{color:#a3cbff;display:inline-block}
   font-size:16px;line-height:1.72;color:#a9c1dd;margin:10px auto 0;max-width:620px;
 }
 .hero-note + .hero-note{margin-top:4px}
+/* 히어로 가격 카드 */
+.hero-price{
+  margin:22px auto 0;max-width:500px;padding:16px 18px 13px;border-radius:20px;
+  background:#fff;color:#0e2b52;text-align:center;
+  box-shadow:0 22px 44px -26px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.5);
+}
+.hp-main{display:flex;align-items:baseline;justify-content:center;gap:9px;line-height:1.15}
+.hp-main span{font-size:19px;font-weight:800;color:#17395f;letter-spacing:-.02em}
+.hp-main strong{font-size:clamp(32px,8.4vw,40px);font-weight:900;color:#1b539b;letter-spacing:-.035em}
+.hp-items{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:9px}
+.hp-items span{
+  display:inline-block;font-size:16px;font-weight:800;letter-spacing:-.015em;
+  color:#0e2b52;background:var(--ice);border:1px solid #d5e5f8;border-radius:999px;padding:7px 13px;line-height:1.3;
+}
+.hp-items b{font-weight:900;color:#1b539b}
+.hp-note{margin:9px 0 0;font-size:12.5px;line-height:1.5;font-weight:600;color:#63788f;letter-spacing:-.005em}
 .promise{display:flex;gap:8px;list-style:none;padding:0;margin:24px 0 0;justify-content:center;flex-wrap:wrap}
 .promise li{
   display:inline-flex;align-items:center;gap:6px;
@@ -154,20 +170,43 @@ h1 .hl{color:#a3cbff;display:inline-block}
 .sec-desc{font-size:17px;line-height:1.72;color:var(--body);margin-top:12px}
 .sec-note{font-size:16px;line-height:1.72;color:var(--body);margin-top:18px}
 
-/* ============ PRESS SCRAP ============ */
-.press{max-width:600px;margin:0 auto}
-.press a{display:block;border-radius:18px}
-.press img{
-  display:block;width:100%;height:auto;border-radius:18px;
-  box-shadow:0 2px 3px rgba(9,30,60,.05),0 26px 46px -32px rgba(9,30,60,.5);
+/* ============ SERVICE GUIDE CARD ============ */
+.svc{
+  max-width:600px;margin:26px auto 0;background:#fff;border:1px solid var(--line);
+  border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-card);
 }
-.press figcaption{
-  margin-top:15px;text-align:center;font-size:15px;line-height:1.65;color:var(--muted);
+.svc-head{
+  padding:26px 24px 24px;color:#eaf2ff;
+  background:
+    radial-gradient(420px 220px at 88% -20%,rgba(63,134,214,.45),rgba(63,134,214,0) 65%),
+    linear-gradient(158deg,#123b70 0%,#0e2b52 58%,#0a2140 100%);
 }
-.press figcaption b{color:var(--body);font-weight:800;display:block}
-@media (min-width:820px){
-  .press{max-width:600px}
+.svc-tag{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.1em;
+  color:#bfe0ff;border:1px solid rgba(146,192,246,.42);background:rgba(255,255,255,.08);
+  border-radius:999px;padding:6px 12px;line-height:1.2;
 }
+.svc-head h3{font-size:clamp(22px,5.4vw,27px);line-height:1.36;font-weight:900;letter-spacing:-.03em;color:#fff;margin:14px 0 0}
+.svc-head p{font-size:16px;line-height:1.65;color:#bcd4f1;margin:9px 0 0}
+.svc-photo{margin:0;background:#e8eef7}
+.svc-photo img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.svc-points{list-style:none;padding:20px 22px 4px;margin:0;display:grid;gap:13px}
+.svc-points li{display:flex;gap:12px;align-items:flex-start}
+.svc-points .num{
+  flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#f3f8ff,#e4eefb);border:1px solid #dbe8f8;color:var(--blue);
+  font-size:13px;font-weight:800;letter-spacing:.02em;
+}
+.svc-points .tx{min-width:0}
+.svc-points .tx b{display:block;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.42}
+.svc-points .tx span{display:block;font-size:15.5px;line-height:1.55;color:var(--body);margin-top:2px}
+.svc-cond{padding:0 22px;margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.svc-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:16px 22px 0;padding:14px 0 18px;border-top:1px solid var(--line);
+  font-size:13.5px;font-weight:700;color:var(--body);
+}
+.svc-foot b{font-family:Marcellus,serif;font-weight:400;letter-spacing:.2em;color:var(--navy);font-size:13px}
 
 /* ============ PORTFOLIO CARDS ============ */
 .cards{display:grid;gap:22px;margin-top:26px;grid-template-columns:1fr}
@@ -321,7 +360,7 @@ h1 .hl{color:#a3cbff;display:inline-block}
 .item .tx span{display:block;font-size:16px;color:var(--body);margin-top:3px;line-height:1.55}
 
 /* ============ COST ============ */
-.cost{display:grid;gap:16px;grid-template-columns:1fr}
+.cost{display:grid;gap:16px;grid-template-columns:1fr;margin-top:26px}
 .cost .box{
   background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);
   padding:24px 22px;box-shadow:var(--shadow-card);position:relative;overflow:hidden;
@@ -335,6 +374,11 @@ h1 .hl{color:#a3cbff;display:inline-block}
   margin-top:14px;padding:13px 15px;border-radius:12px;background:#fff8e6;
   border:1px solid #f1dda6;font-size:16px;line-height:1.6;color:#6b4c00;font-weight:600;
 }
+.cost .box.price .pb{font-size:clamp(40px,10vw,54px);line-height:1.15;font-weight:900;color:var(--blue);letter-spacing:-.04em;margin-top:4px}
+.cost .box.price .incl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
+.cost .box.price .incl li{position:relative;padding-left:22px;font-size:16px;line-height:1.55;color:var(--body)}
+.cost .box.price .incl li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-weight:900;font-size:14px}
+.cost .box.price .incl li b{color:var(--ink);font-weight:800}
 .cost .box.zero{
   background:
     radial-gradient(520px 220px at 88% -18%,rgba(63,134,214,.42),rgba(63,134,214,0) 62%),
@@ -655,6 +699,13 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
     <h1>사장님 대신 일하는<br><span class="hl">QR 안내판</span></h1>
 
     <p class="hero-lead">가격 묻는 전화, 외국인 손님 응대까지.<br><b>손님이 QR만 찍으면 4개국어로 바로 열어 봅니다</b></p>
+
+    <div class="hero-price" role="group" aria-label="제작비 10만 원, 월 유지비 0원, QR 2종 포함">
+      <p class="hp-main"><span>제작비</span><strong>10만 원</strong></p>
+      <p class="hp-items"><span>월 유지비 <b>0원</b></span><span>QR <b>2종</b> 포함</span></p>
+      <p class="hp-note">기본 주소 기준 · 개인 도메인·실물 인쇄 별도</p>
+    </div>
+
     <p class="hero-note">해운대 네일숍 실제 납품 페이지입니다. 한국어 · English · 中文 · 日本語</p>
     <p class="hero-note">메뉴 · 가격 · 오시는 길 · 예약까지 한 번에. 앱 설치도 로그인도 없습니다.</p>
 
@@ -707,9 +758,9 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
         <div class="phone"><div class="screen"><iframe src="./happyus/" title="라온헤어 샘플 미리보기" loading="lazy" tabindex="-1" sandbox="allow-scripts"></iframe></div></div>
         <div>
           <h2>해운대 라온헤어</h2>
-          <p class="desc">미용실 예시로 만든 가상의 가게입니다. 커트·컬러·펌 가격표 구성을 보실 수 있습니다.</p>
+          <p class="desc">미용실 예시로 만든 가상의 가게입니다. 예시 가격이 들어간 커트·컬러·펌 가격표를 보실 수 있습니다.</p>
           <ul class="facts">
-            <li>커트 · 컬러 · 펌 · 클리닉 가격표</li>
+            <li>커트 · 컬러 · 펌 · 클리닉 <b>예시 가격표</b></li>
             <li>사진 자리 · 오시는 길 · 영업시간</li>
             <li>가상 상호 · 가상 연락처로 만든 <b>샘플</b></li>
           </ul>
@@ -742,14 +793,33 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
   </div>
 </section>
 
-<section class="sec sec-white" id="press">
+<section class="sec sec-white" id="guide">
   <div class="wrap">
-    <figure class="press">
-      <a href="img/press-scrap-qr.jpg" target="_blank" rel="noopener" aria-label="홍보용 신문 스크랩 카드 크게 보기">
-        <img src="img/press-scrap-qr.jpg" alt="신문 지면을 오려 붙인 듯한 탑신디 홍보 카드. 제호 TOPSYNDI CLIP 소상공인 현장 리포트, 헤드라인 ‘가격 묻는 전화 뚝… 가게 앞 QR 한 장이 사장님 대신 일합니다’, 가게 유리문의 QR 안내판을 스마트폰으로 찍는 손님 사진" loading="lazy" decoding="async" width="900" height="1250">
-      </a>
-      <figcaption><b>손님은 찍기만 하면 됩니다</b>탑신디 제작 홍보 카드 · 누르면 크게 보입니다</figcaption>
-    </figure>
+    <div class="sec-head">
+      <span class="sec-en">SERVICE GUIDE</span>
+      <h2>탑신디 QR 안내판, <span class="mk">한눈에 정리</span></h2>
+      <p class="sec-desc">아래는 탑신디가 만드는 서비스를 요약한 <b>서비스 안내 카드</b>입니다.</p>
+    </div>
+    <article class="svc" aria-label="탑신디 QR 모바일 가게 페이지 서비스 안내 카드">
+      <header class="svc-head">
+        <span class="svc-tag">탑신디 서비스 안내</span>
+        <h3>가게 앞 QR 한 장으로<br>4개국어 가게 안내를 엽니다</h3>
+        <p>앱 설치도 로그인도 없이, 손님 휴대폰 카메라로 QR만 찍으면 바로 열립니다.</p>
+      </header>
+      <figure class="svc-photo">
+        <img src="img/og-tops75-scan.jpg" alt="가게 유리문에 붙은 QR 안내판을 스마트폰으로 찍는 손님" loading="lazy" decoding="async" width="1200" height="630">
+      </figure>
+      <ul class="svc-points">
+        <li><span class="num">01</span><div class="tx"><b>4개국어로 한 번에</b><span>한국어 · English · 中文 · 日本語로 메뉴·가격·오시는 길·예약</span></div></li>
+        <li><span class="num">02</span><div class="tx"><b>손님은 찍기만</b><span>앱 설치 · 로그인 · 가입 없음</span></div></li>
+        <li><span class="num">03</span><div class="tx"><b>제작비 10만 원 · 월 유지비 0원</b><span>입구용 QR 스티커 + 매장용 QR 1종, QR 2종 포함</span></div></li>
+      </ul>
+      <p class="svc-cond">월 유지비 0원은 기본 주소 기준입니다. 개인 도메인 연결과 실물 인쇄물은 별도입니다.</p>
+      <div class="svc-foot">
+        <span><b>TOPSYNDI</b> · 탑신디</span>
+        <span>tops75.co.kr · 010-3564-2312</span>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -789,7 +859,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
         <li><b>입구용 QR 스티커</b> — 모바일 가게 페이지로 바로 연결되는 QR입니다.</li>
         <li><b>매장용 QR 1종</b> — 와이파이 접속 또는 네이버 리뷰 링크 중에서 하나 골라 드립니다.</li>
       </ul>
-      <p class="note">무료 QR은 모바일 가게 페이지 제작을 함께 맡기실 때 드리는 혜택입니다. 붙일 자리와 크기는 상담할 때 정합니다.</p>
+      <p class="note">QR 2종은 제작비 10만 원에 포함되는 혜택입니다. 붙일 자리와 크기는 상담할 때 정합니다.</p>
     </section>
   </div>
 </section>
@@ -875,12 +945,27 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 
 <section class="sec sec-slate" id="cost">
   <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-en">PRICE</span>
+      <h2>제작비 <span class="mk">10만 원</span>, 월 유지비 0원</h2>
+    </div>
     <div class="cost">
+      <div class="box price">
+        <div class="n">MAKE COST</div>
+        <div class="head"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.6" width="18" height="8" rx="1.6"/><path d="M8 13.6v5.2M16 13.6v5.2M6.4 9.1h3.6M13 9.1h3.4"/></svg><b>제작비</b></div>
+        <div class="pb">10만 원</div>
+        <ul class="incl">
+          <li>모바일 가게 페이지 1곳 · 4개국어</li>
+          <li>가게 소개 · 메뉴와 가격 · 사진 · 오시는 길 · 영업시간 · 전화·예약</li>
+          <li><b>입구용 QR 스티커 + 매장용 QR 1종 — QR 2종 포함</b></li>
+        </ul>
+        <p class="caution">기본 주소(tops75.co.kr 하위 주소) 기준입니다. 개인 도메인 연결과 실물 인쇄물(A5 아크릴 세로판 등)은 별도입니다.</p>
+      </div>
       <div class="box zero">
         <div class="n">MONTHLY COST</div>
         <div class="head"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M9.1 8.8l2.9 6.4 2.9-6.4M8.4 11.6h7.2M8.4 13.9h7.2"/></svg><b>월 유지비</b></div>
         <div class="zb"><span class="z0">0원</span></div>
-        <p>매달 나가는 비용이 없습니다.</p>
+        <p>매달 나가는 비용이 없습니다. (기본 주소 기준 · 개인 도메인·실물 인쇄 별도)</p>
       </div>
       <div class="box">
         <div class="n">EDIT &amp; UPDATE</div>
@@ -900,6 +985,10 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
       <h2><span class="mk">자주 묻는 질문</span></h2>
     </div>
     <div class="faq">
+      <details>
+        <summary>제작비는 얼마인가요?</summary>
+        <div class="a">모바일 가게 페이지 1곳 제작비는 10만 원이고, 입구용 QR 스티커와 매장용 QR 1종(QR 2종)이 포함됩니다. 월 유지비는 0원입니다(기본 주소 기준 · 개인 도메인·실물 인쇄 별도).</div>
+      </details>
       <details>
         <summary>네이버 플레이스가 있는데 왜 필요해요?</summary>
         <div class="a">외국인 손님은 네이버를 잘 쓰지 않습니다. 플레이스에는 다른 가게 광고와 리뷰가 섞여 있어서 우리 가게 메뉴가 한눈에 보이지 않습니다. 이 페이지는 우리 가게 메뉴·가격·오시는 길만 크게 보여 주고, 네이버 플레이스와 함께 쓰셔도 됩니다.</div>

@@ -111,8 +111,8 @@ section[data-sec]{scroll-margin-top:64px;padding-top:30px}
 .item .head{display:flex;align-items:baseline;gap:12px}
 .item .n{font-size:19px;font-weight:700;letter-spacing:-.015em}
 .item .p{font-size:19px;font-weight:800;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--navy)}
-.item .p.ask{font-size:15px;font-weight:700;color:#8496ab;border:1px solid var(--line);border-radius:8px;padding:3px 9px}
 .item .d{font-size:14px;color:var(--muted);margin-top:5px}
+.price-note{font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 0;line-height:1.5}
 .menu-note{margin:24px 0 0;background:var(--sky);border-radius:14px;padding:15px 16px;font-size:14.5px;color:#26456e;line-height:1.55}
 
 /* gallery */
@@ -198,7 +198,7 @@ footer .src{font-size:11.5px;color:#93a3b7;margin:10px 0 0;line-height:1.55}
       <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80%EC%97%AD" target="_blank" rel="noopener" data-i="ctaMap">지도에서 위치 보기</a>
       <a class="btn primary" href="tel:0510000000" data-i="ctaTel">전화 예약 051-000-0000</a>
     </div>
-    <p class="honest" data-i="honest1">표시된 번호와 주소는 예시로 만든 샘플입니다.</p>
+    <p class="honest" data-i="honest1">표시된 번호·주소·가격은 예시로 만든 샘플입니다.</p>
   </header>
 
   <ul class="promise">
@@ -215,7 +215,7 @@ footer .src{font-size:11.5px;color:#93a3b7;margin:10px 0 0;line-height:1.55}
     </div>
     <div class="row">
       <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2"/></svg></span>
-      <div><div class="k" data-i="k_hours">영업시간</div><div class="v" data-i="v_hours">매일 10:00 – 20:00</div><div class="s" data-i="s_hours">일요일은 18:00에 닫습니다</div></div>
+      <div><div class="k" data-i="k_hours">영업시간</div><div class="v" data-i="v_hours">월~토 10:00 – 20:00</div><div class="s" data-i="s_hours">일요일은 정기휴무입니다</div></div>
     </div>
     <div class="row">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M6.4 3.6h3l1.5 3.8-2 1.4a10 10 0 0 0 5.9 5.9l1.4-2 3.8 1.5v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.4 5.8a2 2 0 0 1 2-2.2Z"/></svg></span>
@@ -234,9 +234,11 @@ footer .src{font-size:11.5px;color:#93a3b7;margin:10px 0 0;line-height:1.55}
     <a href="#care"><b>04</b><span data-i="tab_care">클리닉</span></a>
   </nav>
 
+  <p class="price-note" data-i="priceNote">※ 가상 샘플 · 예시 가격</p>
+
   <main class="sections" id="sections"></main>
 
-  <p class="menu-note" data-i="menuNote">가격은 매장에서 정한 값을 그대로 넣습니다. 이 샘플은 가격 자리를 비워 두었습니다.</p>
+  <p class="menu-note" data-i="menuNote">※ 가상 샘플 · 예시 가격입니다. 실제 매장 가격은 사장님 가격표 그대로 넣어 드립니다.</p>
 
   <section class="gal-sec">
     <div class="sec-h"><h2 data-i="gal_h">사진</h2><span class="en">GALLERY</span></div>
@@ -266,8 +268,8 @@ footer .src{font-size:11.5px;color:#93a3b7;margin:10px 0 0;line-height:1.55}
   <section class="hours">
     <div class="sec-h"><h2 data-i="hours_h">영업시간</h2><span class="en">HOURS</span></div>
     <div class="hours-table">
-      <div class="hrow"><span class="d" data-i="h_open">영업시간</span><span class="t" data-i="v_hours">매일 10:00 – 20:00</span></div>
-      <div class="hrow"><span class="d" data-i="h_close">휴무</span><span class="t" data-i="v_off">일요일</span></div>
+      <div class="hrow"><span class="d" data-i="h_open">영업시간</span><span class="t" data-i="v_hours">월~토 10:00 – 20:00</span></div>
+      <div class="hrow"><span class="d" data-i="h_close">휴무</span><span class="t" data-i="v_off">일요일 정기휴무</span></div>
     </div>
     <p class="sec-note" data-i="hours_note">샘플 예시 시간입니다. 실제 영업시간으로 바꿔 드립니다.</p>
   </section>
@@ -275,7 +277,7 @@ footer .src{font-size:11.5px;color:#93a3b7;margin:10px 0 0;line-height:1.55}
   <footer>
     <div class="mark" data-i="foot">탑신디 제작 가상 샘플 · 실제 매장 정보가 아닙니다</div>
     <p class="disc" data-i="disc">이 페이지는 실제 가게가 아닌 가상의 가게로 만든 샘플입니다.</p>
-    <p class="src" data-i="src">상호·주소·연락처·영업시간은 모두 예시로 만든 가상 정보입니다.</p>
+    <p class="src" data-i="src">상호·주소·연락처·영업시간·가격은 모두 예시로 만든 가상 정보입니다.</p>
   </footer>
 </div>
 
@@ -288,112 +290,116 @@ footer .src{font-size:11.5px;color:#93a3b7;margin:10px 0 0;line-height:1.55}
 var T = {
   ko:{badge:"가상 샘플",topbar:"탑신디 모바일 가게 페이지",name:"해운대 라온헤어",tagline:"동네에서 오래 다닐 미용실",
       sub:"해운대 미용실 · 가상 샘플 페이지",ctaMap:"지도에서 위치 보기",ctaTel:"전화 예약 051-000-0000",
-      honest1:"표시된 번호와 주소는 예시로 만든 샘플입니다.",p1:"설치 없음",p2:"로그인 없음",p3:"가입 없음",
+      honest1:"표시된 번호·주소·가격은 예시로 만든 샘플입니다.",p1:"설치 없음",p2:"로그인 없음",p3:"가입 없음",
       pnote:"QR만 찍으면 바로 열립니다",k_walk:"오시는 길",v_walk:"해운대역 도보 5분",
-      s_walk:"해운대역 인근 상가 2층 (예시 주소)",k_hours:"영업시간",v_hours:"매일 10:00 – 20:00",
-      s_hours:"일요일은 18:00에 닫습니다",k_tel:"전화",v_tel:"051-000-0000",s_tel:"샘플 번호입니다 · 실제 번호로 바꿔 드립니다",
+      s_walk:"해운대역 인근 상가 2층 (예시 주소)",k_hours:"영업시간",v_hours:"월~토 10:00 – 20:00",
+      s_hours:"일요일은 정기휴무입니다",k_tel:"전화",v_tel:"051-000-0000",s_tel:"샘플 번호입니다 · 실제 번호로 바꿔 드립니다",
       k_book:"예약",v_book:"전화 · 카톡 예약",s_book:"원하는 시술과 시간을 알려 주세요",tab_cut:"커트",tab_color:"컬러",tab_perm:"펌",tab_care:"클리닉",
-      menuNote:"가격은 매장에서 정한 값을 그대로 넣습니다. 이 샘플에서는 '매장 문의'로 두었습니다.",
+      priceNote:"※ 가상 샘플 · 예시 가격",
+      menuNote:"※ 가상 샘플 · 예시 가격입니다. 실제 매장 가격은 사장님 가격표 그대로 넣어 드립니다.",
       gal_h:"사진",gal_note:"사장님이 주신 사진으로 채웁니다. 직접 찍은 사진을 쓸 수 있습니다.",
       g1:"외관",g2:"내부",g3:"시술 사진",g4:"메뉴판",gcap:"사진 자리",
       loc_h:"오시는 길",loc_walk:"해운대역에서",loc_big:"걸어서 5분",
       loc_addr:"부산 해운대구 ○○로 00, 2층<br>(샘플 예시 주소)",
       loc_note:"샘플이라 지도는 해운대역 기준으로 연결했습니다. 실제 매장 주소로 바꿔 드립니다.",mapKakao:"카카오맵",mapGoogle:"구글 지도",
-      hours_h:"영업시간",h_open:"영업시간",h_close:"휴무",v_off:"일요일",
+      hours_h:"영업시간",h_open:"영업시간",h_close:"휴무",v_off:"일요일 정기휴무",
       hours_note:"샘플 예시 시간입니다. 실제 영업시간으로 바꿔 드립니다.",
       foot:"탑신디 제작 가상 샘플 · 실제 매장 정보가 아닙니다",
       disc:"이 페이지는 실제 가게가 아닌 가상의 가게로 만든 샘플입니다.",
-      src:"상호·주소·연락처·영업시간은 모두 예시로 만든 가상 정보입니다.",
-      barMap:"지도 보기",barTel:"전화 예약",ask:"매장 문의"},
+      src:"상호·주소·연락처·영업시간·가격은 모두 예시로 만든 가상 정보입니다.",
+      barMap:"지도 보기",barTel:"전화 예약"},
   en:{badge:"SAMPLE",topbar:"Topsindi mobile shop page",name:"Haeundae Raon Hair",tagline:"A salon you keep coming back to",
       sub:"Haeundae salon · fictional sample page",ctaMap:"See the location on a map",ctaTel:"Call 051-000-0000",
-      honest1:"The phone number and address shown are sample data.",p1:"No install",p2:"No login",p3:"No sign-up",
+      honest1:"The phone number, address and prices shown are sample data.",p1:"No install",p2:"No login",p3:"No sign-up",
       pnote:"Scan the QR and the page opens",k_walk:"Getting here",v_walk:"5 min walk from Haeundae Stn.",
-      s_walk:"Near Haeundae Station, 2F (sample address)",k_hours:"Hours",v_hours:"Daily 10:00 – 20:00",
-      s_hours:"Closes at 18:00 on Sundays",k_tel:"Phone",v_tel:"051-000-0000",s_tel:"Sample number. Your shop's number goes here.",
+      s_walk:"Near Haeundae Station, 2F (sample address)",k_hours:"Hours",v_hours:"Mon–Sat 10:00 – 20:00",
+      s_hours:"Closed on Sundays",k_tel:"Phone",v_tel:"051-000-0000",s_tel:"Sample number. Your shop's number goes here.",
       k_book:"Booking",v_book:"Phone or KakaoTalk",s_book:"Tell us the service and time you want",tab_cut:"Cut",tab_color:"Color",tab_perm:"Perm",tab_care:"Care",
-      menuNote:"Prices are entered exactly as the shop sets them. In this sample they read 'Ask in shop'.",
+      priceNote:"※ Fictional sample · example prices",
+      menuNote:"※ Fictional sample with example prices. Your shop's real prices go in exactly as you set them.",
       gal_h:"Photos",gal_note:"Filled with the owner's own photos. Phone photos are fine.",
       g1:"Storefront",g2:"Inside",g3:"Styling",g4:"Price board",gcap:"Photo spot",
       loc_h:"Getting here",loc_walk:"From Haeundae Station",loc_big:"5 minutes on foot",
       loc_addr:"○○-ro 00, Haeundae-gu, Busan, 2F<br>(sample address)",
       loc_note:"This is a sample, so the map opens Haeundae Station. Your shop's address goes here.",mapKakao:"Kakao Map",mapGoogle:"Google Maps",
-      hours_h:"Hours",h_open:"Open",h_close:"Closed",v_off:"Sundays",
+      hours_h:"Hours",h_open:"Open",h_close:"Closed",v_off:"Closed on Sundays",
       hours_note:"Sample hours. Your shop's real hours go here.",
       foot:"Topsindi fictional sample · not a real shop",
       disc:"This page is a sample built for a fictional shop.",
-      src:"Name, address, phone and hours are all sample data.",
-      barMap:"Map",barTel:"Call",ask:"Ask in shop"},
+      src:"Name, address, phone, hours and prices are all sample data.",
+      barMap:"Map",barTel:"Call"},
   zh:{badge:"虚拟示例",topbar:"Topsindi 手机店铺页面",name:"海云台 Raon 美发",tagline:"可以一直来的社区美发店",
       sub:"海云台美发店 · 虚拟示例页面",ctaMap:"在地图上查看位置",ctaTel:"电话预约 051-000-0000",
-      honest1:"页面上的电话和地址都是示例信息。",p1:"免安装",p2:"免登录",p3:"免注册",
+      honest1:"页面上的电话、地址和价格都是示例信息。",p1:"免安装",p2:"免登录",p3:"免注册",
       pnote:"扫一下二维码就直接打开",k_walk:"交通",v_walk:"海云台站步行5分钟",
-      s_walk:"海云台站附近商铺2楼（示例地址）",k_hours:"营业时间",v_hours:"每天 10:00 – 20:00",
-      s_hours:"周日18:00关门",k_tel:"电话",v_tel:"051-000-0000",s_tel:"这是示例号码，会换成店里真实的号码",
+      s_walk:"海云台站附近商铺2楼（示例地址）",k_hours:"营业时间",v_hours:"周一至周六 10:00 – 20:00",
+      s_hours:"周日定期休息",k_tel:"电话",v_tel:"051-000-0000",s_tel:"这是示例号码，会换成店里真实的号码",
       k_book:"预约",v_book:"电话 · KakaoTalk 预约",s_book:"请告诉我们要做的项目和时间",tab_cut:"剪发",tab_color:"染发",tab_perm:"烫发",tab_care:"护理",
-      menuNote:"价格按店里定的原样填写。这份示例先写成“店内咨询”。",
+      priceNote:"※ 虚拟示例 · 示例价格",
+      menuNote:"※ 这是带示例价格的虚拟示例。实际价格会按老板的价目表原样填写。",
       gal_h:"照片",gal_note:"用老板提供的照片来填，手机拍的也可以。",
       g1:"门店",g2:"店内",g3:"发型作品",g4:"价目表",gcap:"照片位置",
       loc_h:"交通",loc_walk:"从海云台站",loc_big:"步行5分钟",
       loc_addr:"釜山海云台区 ○○路 00，2楼<br>（示例地址）",
       loc_note:"因为是示例，地图按海云台站连接。会上换成店里真实的地址。",mapKakao:"Kakao地图",mapGoogle:"谷歌地图",
-      hours_h:"营业时间",h_open:"营业",h_close:"休息",v_off:"周日",
+      hours_h:"营业时间",h_open:"营业",h_close:"休息",v_off:"周日定期休息",
       hours_note:"这是示例时间，会换成店里真实的营业时间。",
       foot:"Topsindi 制作虚拟示例 · 并非真实店铺",
       disc:"本页是为虚拟店铺制作的示例页面。",
-      src:"店名、地址、电话、营业时间都是示例信息。",
-      barMap:"地图",barTel:"打电话",ask:"店内咨询"},
+      src:"店名、地址、电话、营业时间、价格都是示例信息。",
+      barMap:"地图",barTel:"打电话"},
   ja:{badge:"架空サンプル",topbar:"Topsindi モバイル店舗ページ",name:"海雲台ラオン ヘア",tagline:"ずっと通いたくなる街の美容室",
       sub:"海雲台の美容室 · 架空サンプルページ",ctaMap:"地図で場所を見る",ctaTel:"電話予約 051-000-0000",
-      honest1:"表示している電話番号と住所はサンプルです。",p1:"インストール不要",p2:"ログイン不要",p3:"会員登録不要",
+      honest1:"表示している電話番号・住所・価格はサンプルです。",p1:"インストール不要",p2:"ログイン不要",p3:"会員登録不要",
       pnote:"QRを読み取るだけで開きます",k_walk:"アクセス",v_walk:"海雲台駅から徒歩5分",
-      s_walk:"海雲台駅近くの商業ビル2階（サンプル住所）",k_hours:"営業時間",v_hours:"毎日 10:00 – 20:00",
-      s_hours:"日曜は18:00に閉店",k_tel:"電話",v_tel:"051-000-0000",s_tel:"サンプルの番号です。実際の番号に差し替えます",
+      s_walk:"海雲台駅近くの商業ビル2階（サンプル住所）",k_hours:"営業時間",v_hours:"月〜土 10:00 – 20:00",
+      s_hours:"日曜は定休日です",k_tel:"電話",v_tel:"051-000-0000",s_tel:"サンプルの番号です。実際の番号に差し替えます",
       k_book:"予約",v_book:"電話・カカオトーク予約",s_book:"ご希望のメニューと時間をお知らせください",tab_cut:"カット",tab_color:"カラー",tab_perm:"パーマ",tab_care:"ケア",
-      menuNote:"価格はお店が決めた金額をそのまま入れます。このサンプルでは「店頭にて」にしています。",
+      priceNote:"※ 架空サンプル・参考価格",
+      menuNote:"※ 架空サンプル・参考価格です。実際の価格はオーナーの価格表をそのまま入れます。",
       gal_h:"写真",gal_note:"オーナー提供の写真で埋めます。スマホ写真でも大丈夫です。",
       g1:"外観",g2:"店内",g3:"施術写真",g4:"メニュー表",gcap:"写真枠",
       loc_h:"アクセス",loc_walk:"海雲台駅から",loc_big:"徒歩5分",
       loc_addr:"釜山海雲台区 ○○路 00、2階<br>（サンプル住所）",
       loc_note:"サンプルのため地図は海雲台駅で開きます。実際の住所に差し替えます。",mapKakao:"Kakaoマップ",mapGoogle:"Googleマップ",
-      hours_h:"営業時間",h_open:"営業",h_close:"定休日",v_off:"日曜",
+      hours_h:"営業時間",h_open:"営業",h_close:"定休日",v_off:"日曜定休",
       hours_note:"サンプルの時間です。実際の営業時間に差し替えます。",
       foot:"Topsindi 制作 架空サンプル · 実在の店舗ではありません",
       disc:"このページは実在しない架空の店舗のために作ったサンプルです。",
-      src:"店名・住所・電話・営業時間はすべてサンプル情報です。",
-      barMap:"地図",barTel:"電話する",ask:"店頭にて"}
+      src:"店名・住所・電話・営業時間・価格はすべてサンプル情報です。",
+      barMap:"地図",barTel:"電話する"}
 };
 
 var MENU = [
   {key:"cut", num:"01", ko:"커트", en:"Cut", zh:"剪发", ja:"カット", en2:"CUT",
    note:{ko:"상담 후 얼굴형과 모질에 맞춰 자릅니다",en:"We talk first, then cut to your face shape and hair.",zh:"先咨询，再按脸型和发质修剪。",ja:"カウンセリングの後、骨格と髪質に合わせて切ります。"},
    items:[
-     {ko:"여성 커트",en:"Women's Cut",zh:"女士剪发",ja:"レディースカット"},
-     {ko:"남성 커트",en:"Men's Cut",zh:"男士剪发",ja:"メンズカット"},
-     {ko:"앞머리 정리",en:"Fringe Trim",zh:"修剪刘海",ja:"前髪カット"},
-     {ko:"아동 커트",en:"Kids' Cut",zh:"儿童剪发",ja:"キッズカット",d:{ko:"초등학생 이하",en:"Primary school and under",zh:"小学生及以下",ja:"小学生以下"}}
+     {ko:"여성 커트",en:"Women's Cut",zh:"女士剪发",ja:"レディースカット",p:25000},
+     {ko:"남성 커트",en:"Men's Cut",zh:"男士剪发",ja:"メンズカット",p:18000},
+     {ko:"앞머리 정리",en:"Fringe Trim",zh:"修剪刘海",ja:"前髪カット",p:5000},
+     {ko:"아동 커트",en:"Kids' Cut",zh:"儿童剪发",ja:"キッズカット",p:15000,d:{ko:"초등학생 이하",en:"Primary school and under",zh:"小学生及以下",ja:"小学生以下"}}
    ]},
   {key:"color", num:"02", ko:"컬러", en:"Color", zh:"染发", ja:"カラー", en2:"COLOR",
    note:{ko:"기장과 모발 상태에 따라 금액이 달라집니다",en:"Price depends on length and hair condition.",zh:"价格随长度和发质变化。",ja:"長さと髪の状態で価格が変わります。"},
    items:[
-     {ko:"전체 염색",en:"Full Color",zh:"全头染",ja:"全体カラー",d:{ko:"어깨 기장 기준",en:"Shoulder length",zh:"以肩长为准",ja:"肩丈まで"}},
-     {ko:"뿌리 염색",en:"Root Touch-up",zh:"补染发根",ja:"リタッチカラー"},
-     {ko:"탈색",en:"Lightening",zh:"漂发",ja:"ブリーチ",d:{ko:"밝게 할 때 먼저 진행합니다",en:"Done first when going lighter",zh:"要染浅色时先做这一步",ja:"明るくする時に先に行います"}},
-     {ko:"애쉬 · 브라운 톤",en:"Ash & Brown Tone",zh:"亚麻 · 棕色系",ja:"アッシュ・ブラウン"}
+     {ko:"전체 염색",en:"Full Color",zh:"全头染",ja:"全体カラー",p:70000,d:{ko:"어깨 기장 기준",en:"Shoulder length",zh:"以肩长为准",ja:"肩丈まで"}},
+     {ko:"뿌리 염색",en:"Root Touch-up",zh:"补染发根",ja:"リタッチカラー",p:50000},
+     {ko:"탈색",en:"Lightening",zh:"漂发",ja:"ブリーチ",p:80000,d:{ko:"밝게 할 때 먼저 진행합니다",en:"Done first when going lighter",zh:"要染浅色时先做这一步",ja:"明るくする時に先に行います"}},
+     {ko:"애쉬 · 브라운 톤",en:"Ash & Brown Tone",zh:"亚麻 · 棕色系",ja:"アッシュ・ブラウン",p:80000}
    ]},
   {key:"perm", num:"03", ko:"펌", en:"Perm", zh:"烫发", ja:"パーマ", en2:"PERM",
    note:{ko:"손상도를 먼저 확인하고 약을 고릅니다",en:"We check the damage first, then choose the lotion.",zh:"先确认受损程度再选药水。",ja:"傷み具合を確認して薬剤を選びます。"},
    items:[
-     {ko:"볼륨 매직",en:"Volume Straight",zh:"蓬松离子烫",ja:"ボリュームストレート",d:{ko:"붙지 않고 자연스럽게",en:"Straight, with natural movement",zh:"不贴头皮，自然顺滑",ja:"張り付かず自然な流れ"}},
-     {ko:"내추럴 컬",en:"Natural Curl",zh:"自然卷",ja:"ナチュラルカール"},
-     {ko:"남성 다운펌",en:"Men's Down Perm",zh:"男士服帖烫",ja:"メンズダウンパーマ"}
+     {ko:"볼륨 매직",en:"Volume Straight",zh:"蓬松离子烫",ja:"ボリュームストレート",p:120000,d:{ko:"붙지 않고 자연스럽게",en:"Straight, with natural movement",zh:"不贴头皮，自然顺滑",ja:"張り付かず自然な流れ"}},
+     {ko:"내추럴 컬",en:"Natural Curl",zh:"自然卷",ja:"ナチュラルカール",p:90000},
+     {ko:"남성 다운펌",en:"Men's Down Perm",zh:"男士服帖烫",ja:"メンズダウンパーマ",p:30000}
    ]},
   {key:"care", num:"04", ko:"클리닉", en:"Care", zh:"护理", ja:"ケア", en2:"CARE",
    note:{ko:"시술 후 머릿결과 두피를 정리합니다",en:"Finishes the hair and scalp after a treatment.",zh:"做完后整理发质和头皮。",ja:"施術後に髪と頭皮を整えます。"},
    items:[
-     {ko:"단백질 클리닉",en:"Protein Treatment",zh:"蛋白质护理",ja:"タンパク質トリートメント"},
-     {ko:"두피 스케일링",en:"Scalp Scaling",zh:"头皮护理",ja:"頭皮スケーリング"},
-     {ko:"드라이 · 스타일링",en:"Blow Dry & Style",zh:"吹干造型",ja:"ブロー・スタイリング",d:{ko:"커트 · 시술 후 마무리",en:"Finish after a cut or treatment",zh:"剪发或烫染后的收尾",ja:"カット・施術後の仕上げ"}}
+     {ko:"단백질 클리닉",en:"Protein Treatment",zh:"蛋白质护理",ja:"タンパク質トリートメント",p:50000},
+     {ko:"두피 스케일링",en:"Scalp Scaling",zh:"头皮护理",ja:"頭皮スケーリング",p:40000},
+     {ko:"드라이 · 스타일링",en:"Blow Dry & Style",zh:"吹干造型",ja:"ブロー・スタイリング",p:20000,d:{ko:"커트 · 시술 후 마무리",en:"Finish after a cut or treatment",zh:"剪发或烫染后的收尾",ja:"カット・施術後の仕上げ"}}
    ]}
 ];
 
@@ -404,6 +410,10 @@ var MENU = [
   function t(k){ return (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : (T.ko[k] || ""); }
   function pick(o){ return (o && o[lang] !== undefined && o[lang] !== "") ? o[lang] : (o && o.ko) || ""; }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function won(n){
+    var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (lang === "ko") ? s + "원" : "₩" + s;
+  }
 
   function render(){
     var out = "";
@@ -412,7 +422,7 @@ var MENU = [
       out += '<p class="sec-note">'+esc(pick(sec.note))+'</p><div class="items">';
       sec.items.forEach(function(it){
         out += '<div class="item"><div class="head"><span class="n">'+esc(pick(it))+'</span>';
-        out += '<span class="p ask">'+esc(t("ask"))+'</span></div>';
+        out += '<span class="p">'+esc(won(it.p))+'</span></div>';
         if(it.d) out += '<div class="d">'+esc(pick(it.d))+'</div>';
         out += '</div>';
       });
