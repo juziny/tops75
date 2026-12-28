@@ -424,6 +424,86 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
 .pfoot-wrap a{color:#d5e7ff;font-weight:700;text-decoration:none}
 .pfoot-wrap .nw{white-space:nowrap}
 
+/* ============ REAL WORKS (실제 납품 시안) ============ */
+.pnav a.key{background:var(--gold-bg);border-color:#f1dda6;color:#5d4300}
+.pnav a.key b{color:#b8860b}
+.psec.works{
+  padding:clamp(22px,4.4vw,40px) 0 clamp(26px,4.8vw,44px);
+  background:linear-gradient(180deg,#eef4fd 0%,#e7f0fb 100%);
+  border-bottom:1px solid #d9e6f6;
+}
+.psec.works .psec-head{margin-bottom:14px}
+.psec.works .psec-head p{font-size:15.5px}
+.wgrid{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.wgrid>li{flex:0 1 calc(50% - 5px);min-width:0;display:flex}
+.wcard{
+  display:flex;flex-direction:column;width:100%;margin:0;padding:6px 6px 9px;text-align:left;cursor:zoom-in;
+  background:#fff;border:1px solid #d6e3f4;border-radius:15px;box-shadow:var(--shadow-soft);
+  font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.wcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
+.wthumb{position:relative;display:block;aspect-ratio:5/8;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#f3f8fe,#e6effb);border:1px solid #e1ebf7}
+.wthumb picture{display:block;width:100%;height:100%}
+.wthumb img{display:block;width:100%;height:100%;object-fit:contain}
+.wthumb::after{content:"⤢";position:absolute;right:5px;bottom:5px;width:21px;height:21px;border-radius:7px;background:rgba(10,28,54,.64);color:#fff;font-size:11.5px;line-height:21px;text-align:center}
+.wno{position:absolute;left:6px;top:6px;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 6px;border-radius:7px;background:rgba(10,28,54,.84);color:#ffd86b;font-family:Marcellus,serif;font-size:12px;letter-spacing:.05em;line-height:1}
+.wmeta{display:block;padding:7px 3px 0}
+.wttl{display:block;font-size:13.6px;font-weight:900;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+.wcap{display:block;margin-top:2px;font-size:11.8px;font-weight:600;line-height:1.42;color:var(--muted)}
+
+/* 단가표 카드 안 제작 사례 스트립 */
+.wstrip{margin:11px 0 5px;padding:10px 10px 11px;border-radius:14px;background:#f7faff;border:1px solid #dbe8f8;min-width:0}
+.wstrip-head{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.wstrip-t{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:900;letter-spacing:-.01em;color:#123b70;line-height:1.3}
+.wstrip-t::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--blue-2)}
+.wstrip-t small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+.wmore{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--blue);text-decoration:none;line-height:1.3;white-space:nowrap}
+.wmore:hover{text-decoration:underline}
+.wrow{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px;margin-top:6px}
+.wtile{position:relative;flex:0 0 auto;display:block;margin:0;padding:0;border:1px solid #d6e3f4;border-radius:9px;overflow:hidden;background:#eef4fc;cursor:zoom-in;-webkit-tap-highlight-color:transparent;line-height:0;box-shadow:0 1px 2px rgba(9,30,60,.06)}
+.wtile img{display:block;height:var(--h,112px);width:auto;max-width:100%;object-fit:contain}
+.wtile.wide{display:block;width:100%;margin-top:6px}
+.wtile.wide img{width:100%;height:auto}
+.wrow.h-m{--h:clamp(96px,29vw,118px)}
+.wrow.h-l{--h:clamp(132px,41vw,168px)}
+.wrow.h-xl{--h:clamp(128px,41vw,166px)}
+
+/* 확대 보기 (라이트박스) */
+html.lb-open,html.lb-open body{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:54px 10px 14px}
+.lb[hidden]{display:none}
+.lb-dim{position:absolute;inset:0;background:rgba(5,17,34,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.lb-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:100%;max-height:100%;min-height:0}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;min-height:0;max-width:100%}
+.lb-img{display:block;max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);width:auto;height:auto;border-radius:12px;background:#fff;box-shadow:0 26px 60px -22px rgba(0,0,0,.8)}
+.lb-cap{margin-top:10px;max-width:min(560px,100%);text-align:center;color:#eaf2ff;font-size:14.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.lb-no{display:inline-block;margin-right:6px;padding:2px 7px;border-radius:7px;background:rgba(255,216,107,.18);border:1px solid rgba(255,216,107,.55);color:#ffe9a6;font-family:Marcellus,serif;font-size:12px;letter-spacing:.05em;vertical-align:1px}
+.lb-no:empty{display:none}
+.lb-ttl{display:inline;color:#fff;font-weight:900}
+.lb-sub{display:block;margin-top:2px;font-size:12.8px;font-weight:600;color:#a9c1dd}
+.lb-sub:empty{display:none}
+.lb-btn{position:fixed;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(160,200,245,.45);background:rgba(255,255,255,.14);color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lb-btn:hover{background:rgba(255,255,255,.26)}
+.lb-close{top:calc(8px + env(safe-area-inset-top));right:10px;font-size:17px}
+.lb-prev{left:6px;top:50%;margin-top:-22px}
+.lb-next{right:6px;top:50%;margin-top:-22px}
+
+@media (min-width:600px){
+  .wgrid{gap:12px}
+  .wgrid>li{flex-basis:calc(25% - 9px)}
+  .wcard{padding:7px 7px 11px}
+  .wttl{font-size:14.6px}
+  .wcap{font-size:12.4px}
+  .wrow.h-m{--h:150px}
+  .wrow.h-l{--h:200px}
+  .wrow.h-xl{--h:220px}
+  .wstrip{padding:13px 14px 14px}
+  .wstrip-t{font-size:15px}
+  .wstrip-t small{font-size:12.8px}
+  .wtile{border-radius:11px}
+}
+
 /* ============ RESPONSIVE ============ */
 @media (min-width:600px){
   .stepgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -478,10 +558,29 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
 </header>
 
 <nav class="pnav" aria-label="단가표 빠른 이동">
-  <div class="pwrap"><a href="#banner"><b>01</b>현수막</a><a href="#glass"><b>02</b>유리문 시트지</a><a href="#paper"><b>03</b>종이 인쇄물</a><a href="#sticker"><b>04</b>스티커</a><a href="#outdoor_banner"><b>05</b>실외 배너(매쉬)</a><a href="#sns"><b>06</b>SNS 콘텐츠 제작</a></div>
+  <div class="pwrap"><a class="key" href="#works"><b>P</b>납품 시안</a><a href="#banner"><b>01</b>현수막</a><a href="#glass"><b>02</b>유리문 시트지</a><a href="#paper"><b>03</b>종이 인쇄물</a><a href="#sticker"><b>04</b>스티커</a><a href="#outdoor_banner"><b>05</b>실외 배너(매쉬)</a><a href="#sns"><b>06</b>SNS 콘텐츠 제작</a></div>
 </nav>
 
 <main>
+<section class="psec works" id="works" aria-label="실제 납품 시안 7종">
+  <div class="pwrap">
+    <div class="psec-head">
+      <span class="pen">REAL WORKS</span>
+      <h2>실제 납품 시안 <span class="mk">7종</span></h2>
+      <p>고객 매장에 실제로 제작·납품한 광고물 7종<br>사진을 누르면 크게 볼 수 있어요.</p>
+    </div>
+    <ul class="wgrid">
+      <li><button class="wcard" type="button" data-id="work-01" data-no="01" data-src="/print/img/work-01.jpg" data-ttl="네이버 리뷰 이벤트 배너" data-sub="영수증 리뷰 시 스티커 1개 증정 · 네일트리" data-alt="네일트리 네이버 리뷰 이벤트 배너 — 영수증 리뷰 시 스티커 1개 증정" aria-label="01 네이버 리뷰 이벤트 배너 크게 보기"><span class="wthumb"><picture><source srcset="/print/img/work-01.webp" type="image/webp"><img src="/print/img/work-01.jpg" alt="네일트리 네이버 리뷰 이벤트 배너 — 영수증 리뷰 시 스티커 1개 증정" width="656" height="1082" decoding="async"></picture><span class="wno">01</span></span><span class="wmeta"><span class="wttl">네이버 리뷰 이벤트 배너</span><span class="wcap">영수증 리뷰 시 스티커 1개 증정</span></span></button></li>
+      <li><button class="wcard" type="button" data-id="work-02" data-no="02" data-src="/print/img/work-02.jpg" data-ttl="네이버 리뷰 이벤트 배너 · 양꼬치" data-sub="리뷰 작성 시 아이스 홍차 1병 증정 · 해운대 양꼬치 &amp; 마라훠궈" data-alt="양꼬치 매장 네이버 리뷰 이벤트 배너 — 리뷰 작성 시 아이스 홍차 1병 증정" aria-label="02 네이버 리뷰 이벤트 배너 · 양꼬치 크게 보기"><span class="wthumb"><picture><source srcset="/print/img/work-02.webp" type="image/webp"><img src="/print/img/work-02.jpg" alt="양꼬치 매장 네이버 리뷰 이벤트 배너 — 리뷰 작성 시 아이스 홍차 1병 증정" width="660" height="1078" decoding="async"></picture><span class="wno">02</span></span><span class="wmeta"><span class="wttl">네이버 리뷰 이벤트 배너 · 양꼬치</span><span class="wcap">리뷰 작성 시 아이스 홍차 1병 증정</span></span></button></li>
+      <li><button class="wcard" type="button" data-id="work-03" data-no="03" data-src="/print/img/work-03.jpg" data-ttl="와이파이 안내 POP · 양꼬치" data-sub="QR 스캔 바로 연결 · 2.4G / 5G · 해운대 양꼬치 &amp; 마라훠궈" data-alt="와이파이 안내 POP — QR 스캔으로 2.4G / 5G 와이파이 바로 연결" aria-label="03 와이파이 안내 POP · 양꼬치 크게 보기"><span class="wthumb"><picture><source srcset="/print/img/work-03.webp" type="image/webp"><img src="/print/img/work-03.jpg" alt="와이파이 안내 POP — QR 스캔으로 2.4G / 5G 와이파이 바로 연결" width="678" height="1080" decoding="async"></picture><span class="wno">03</span></span><span class="wmeta"><span class="wttl">와이파이 안내 POP · 양꼬치</span><span class="wcap">QR 스캔 바로 연결 · 2.4G / 5G</span></span></button></li>
+      <li><button class="wcard" type="button" data-id="work-04" data-no="04" data-src="/print/img/work-04.jpg" data-ttl="해피어스 헤어 오픈 이벤트" data-sub="최대 40% 할인 · 프리미엄 1인샵 (네이버 예약·리뷰 작성 시)" data-alt="해피어스 헤어 오픈 이벤트 배너 — 최대 40% 할인, 프리미엄 1인샵" aria-label="04 해피어스 헤어 오픈 이벤트 크게 보기"><span class="wthumb"><picture><source srcset="/print/img/work-04.webp" type="image/webp"><img src="/print/img/work-04.jpg" alt="해피어스 헤어 오픈 이벤트 배너 — 최대 40% 할인, 프리미엄 1인샵" width="566" height="1084" decoding="async"></picture><span class="wno">04</span></span><span class="wmeta"><span class="wttl">해피어스 헤어 오픈 이벤트</span><span class="wcap">최대 40% 할인 · 프리미엄 1인샵</span></span></button></li>
+      <li><button class="wcard" type="button" data-id="work-05" data-no="05" data-src="/print/img/work-05.jpg" data-ttl="네일트리 가격표" data-sub="손젤 40,000 · 발젤 50,000 · 네일트리" data-alt="네일트리 가격표 — 손젤 40,000, 발젤 50,000" aria-label="05 네일트리 가격표 크게 보기"><span class="wthumb"><picture><source srcset="/print/img/work-05.webp" type="image/webp"><img src="/print/img/work-05.jpg" alt="네일트리 가격표 — 손젤 40,000, 발젤 50,000" width="464" height="1100" decoding="async"></picture><span class="wno">05</span></span><span class="wmeta"><span class="wttl">네일트리 가격표</span><span class="wcap">손젤 40,000 · 발젤 50,000</span></span></button></li>
+      <li><button class="wcard" type="button" data-id="work-06" data-no="06" data-src="/print/img/work-06.jpg" data-ttl="으뜸+안경 2층 안내" data-sub="안경 1시간 완성! · 으뜸+안경" data-alt="으뜸+안경 2층 안내 배너 — 안경 1시간 완성!" aria-label="06 으뜸+안경 2층 안내 크게 보기"><span class="wthumb"><picture><source srcset="/print/img/work-06.webp" type="image/webp"><img src="/print/img/work-06.jpg" alt="으뜸+안경 2층 안내 배너 — 안경 1시간 완성!" width="364" height="1098" decoding="async"></picture><span class="wno">06</span></span><span class="wmeta"><span class="wttl">으뜸+안경 2층 안내</span><span class="wcap">안경 1시간 완성!</span></span></button></li>
+      <li><button class="wcard" type="button" data-id="work-07" data-no="07" data-src="/print/img/work-07.jpg" data-ttl="으뜸+안경 도매가격" data-sub="2층 매장 도매가격 안내 · 으뜸+안경" data-alt="으뜸+안경 도매가격 배너 — 2층 매장 도매가격 안내" aria-label="07 으뜸+안경 도매가격 크게 보기"><span class="wthumb"><picture><source srcset="/print/img/work-07.webp" type="image/webp"><img src="/print/img/work-07.jpg" alt="으뜸+안경 도매가격 배너 — 2층 매장 도매가격 안내" width="392" height="1098" decoding="async"></picture><span class="wno">07</span></span><span class="wmeta"><span class="wttl">으뜸+안경 도매가격</span><span class="wcap">2층 매장 · 도매가격 안내</span></span></button></li>
+    </ul>
+  </div>
+</section>
+
 <section class="psec white" aria-label="탑신디 인쇄·광고 단가표">
   <div class="pwrap">
     <div class="pnotice">
@@ -491,6 +590,15 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
     <div class="pgrid">
 <article class="pcard" id="banner">
   <header class="pcard-head"><div class="pbar"><span class="pno">01</span><h3>현수막</h3></div><p class="ptag">실내·실외 현수막으로 시선을 사로잡는 홍보 효과</p></header>
+<div class="wstrip">
+  <div class="wstrip-head"><p class="wstrip-t">실제 납품 시안 <small>이벤트 · 오픈 배너</small></p><a class="wmore" href="#works">납품 시안 7종 ↑</a></div>
+  <button class="wtile wide" type="button" data-id="sample-banner-open" data-src="/print/img/sample-banner-open.jpg" data-ttl="현수막 제작 예시" data-sub="OPEN EVENT · 실내·실외 현수막" data-alt="OPEN EVENT 현수막 제작 예시" aria-label="현수막 제작 예시 크게 보기"><picture><source srcset="/print/img/sample-banner-open.webp" type="image/webp"><img src="/print/img/sample-banner-open.jpg" alt="OPEN EVENT 현수막 제작 예시" width="1491" height="366" loading="lazy" decoding="async"></picture></button>
+  <div class="wrow h-l">
+    <button class="wtile" type="button" data-id="work-01" data-no="01" data-src="/print/img/work-01.jpg" data-ttl="네이버 리뷰 이벤트 배너" data-sub="영수증 리뷰 시 스티커 1개 증정 · 네일트리" data-alt="네일트리 네이버 리뷰 이벤트 배너 — 영수증 리뷰 시 스티커 1개 증정" aria-label="네이버 리뷰 이벤트 배너 크게 보기"><picture><source srcset="/print/img/work-01.webp" type="image/webp"><img src="/print/img/work-01.jpg" alt="네일트리 네이버 리뷰 이벤트 배너 — 영수증 리뷰 시 스티커 1개 증정" width="656" height="1082" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="work-02" data-no="02" data-src="/print/img/work-02.jpg" data-ttl="네이버 리뷰 이벤트 배너 · 양꼬치" data-sub="리뷰 작성 시 아이스 홍차 1병 증정 · 해운대 양꼬치 &amp; 마라훠궈" data-alt="양꼬치 매장 네이버 리뷰 이벤트 배너 — 리뷰 작성 시 아이스 홍차 1병 증정" aria-label="네이버 리뷰 이벤트 배너 · 양꼬치 크게 보기"><picture><source srcset="/print/img/work-02.webp" type="image/webp"><img src="/print/img/work-02.jpg" alt="양꼬치 매장 네이버 리뷰 이벤트 배너 — 리뷰 작성 시 아이스 홍차 1병 증정" width="660" height="1078" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="work-04" data-no="04" data-src="/print/img/work-04.jpg" data-ttl="해피어스 헤어 오픈 이벤트" data-sub="최대 40% 할인 · 프리미엄 1인샵 (네이버 예약·리뷰 작성 시)" data-alt="해피어스 헤어 오픈 이벤트 배너 — 최대 40% 할인, 프리미엄 1인샵" aria-label="해피어스 헤어 오픈 이벤트 크게 보기"><picture><source srcset="/print/img/work-04.webp" type="image/webp"><img src="/print/img/work-04.jpg" alt="해피어스 헤어 오픈 이벤트 배너 — 최대 40% 할인, 프리미엄 1인샵" width="566" height="1084" loading="lazy" decoding="async"></picture></button>
+  </div>
+</div>
 <p class="punit">단위: 원</p>
 <table class="ptable matrix"><colgroup><col style="width:31%"><col style="width:17.25%"><col style="width:17.25%"><col style="width:17.25%"><col style="width:17.25%"></colgroup>
 <thead><tr><th>사이즈 (cm)</th><th>1장</th><th>2장</th><th>5장</th><th>10장</th></tr></thead>
@@ -505,6 +613,16 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
 
 <article class="pcard" id="glass">
   <header class="pcard-head"><div class="pbar"><span class="pno">02</span><h3>유리문 시트지</h3><span class="psub">윈도우 시트지</span></div><p class="ptag">가게 분위기를 살리는 깔끔한 유리 시트지</p></header>
+<div class="wstrip">
+  <div class="wstrip-head"><p class="wstrip-t">제작 사례 <small>유리문 시트지 · 와이파이 POP</small></p><a class="wmore" href="#works">납품 시안 7종 ↑</a></div>
+  <div class="wrow h-m">
+    <button class="wtile" type="button" data-id="work-03" data-no="03" data-src="/print/img/work-03.jpg" data-ttl="와이파이 안내 POP · 양꼬치" data-sub="QR 스캔 바로 연결 · 2.4G / 5G · 해운대 양꼬치 &amp; 마라훠궈" data-alt="와이파이 안내 POP — QR 스캔으로 2.4G / 5G 와이파이 바로 연결" aria-label="와이파이 안내 POP · 양꼬치 크게 보기"><picture><source srcset="/print/img/work-03.webp" type="image/webp"><img src="/print/img/work-03.jpg" alt="와이파이 안내 POP — QR 스캔으로 2.4G / 5G 와이파이 바로 연결" width="678" height="1080" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-glass-cafe" data-src="/print/img/sample-glass-cafe.jpg" data-ttl="유리문 시트지 예시 · 카페" data-sub="CAFE · COFFEE &amp; DESSERT" data-alt="카페 유리문 시트지 예시 — CAFE COFFEE &amp; DESSERT" aria-label="유리문 시트지 예시 · 카페 크게 보기"><picture><source srcset="/print/img/sample-glass-cafe.webp" type="image/webp"><img src="/print/img/sample-glass-cafe.jpg" alt="카페 유리문 시트지 예시 — CAFE COFFEE &amp; DESSERT" width="699" height="420" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-glass-fair" data-src="/print/img/sample-glass-fair.jpg" data-ttl="유리문 시트지 예시 · 아이스크림" data-sub="FAIR CREAM · ICE CREAM" data-alt="아이스크림 매장 유리문 시트지 예시 — FAIR CREAM" aria-label="유리문 시트지 예시 · 아이스크림 크게 보기"><picture><source srcset="/print/img/sample-glass-fair.webp" type="image/webp"><img src="/print/img/sample-glass-fair.jpg" alt="아이스크림 매장 유리문 시트지 예시 — FAIR CREAM" width="396" height="594" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-glass-beauty" data-src="/print/img/sample-glass-beauty.jpg" data-ttl="유리문 시트지 예시 · 뷰티" data-sub="BEAUTY" data-alt="뷰티샵 유리문 시트지 예시 — BEAUTY" aria-label="유리문 시트지 예시 · 뷰티 크게 보기"><picture><source srcset="/print/img/sample-glass-beauty.webp" type="image/webp"><img src="/print/img/sample-glass-beauty.jpg" alt="뷰티샵 유리문 시트지 예시 — BEAUTY" width="360" height="453" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-glass-farm" data-src="/print/img/sample-glass-farm.jpg" data-ttl="유리문 시트지 예시 · 마켓" data-sub="FARMERS MARKET" data-alt="마켓 유리문 시트지 예시 — FARMERS MARKET" aria-label="유리문 시트지 예시 · 마켓 크게 보기"><picture><source srcset="/print/img/sample-glass-farm.webp" type="image/webp"><img src="/print/img/sample-glass-farm.jpg" alt="마켓 유리문 시트지 예시 — FARMERS MARKET" width="336" height="606" loading="lazy" decoding="async"></picture></button>
+  </div>
+</div>
 <p class="punit">단위: 원</p>
 <table class="ptable list"><colgroup><col style="width:58%"><col style="width:42%"></colgroup>
 <thead><tr><th>규격 (cm)</th><th>1장</th></tr></thead>
@@ -526,6 +644,15 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
 
 <article class="pcard" id="paper">
   <header class="pcard-head"><div class="pbar"><span class="pno">03</span><h3>종이 인쇄물</h3></div><p class="ptag">명함, 봉투, 전단지까지 깔끔하고 고급스럽게</p></header>
+<div class="wstrip">
+  <div class="wstrip-head"><p class="wstrip-t">제작 사례 <small>명함·봉투·전단지 · 가격표</small></p><a class="wmore" href="#works">납품 시안 7종 ↑</a></div>
+  <div class="wrow h-m">
+    <button class="wtile" type="button" data-id="sample-paper-card" data-src="/print/img/sample-paper-card.jpg" data-ttl="명함 제작 사례" data-sub="특수지 명함" data-alt="특수지 명함 제작 사례" aria-label="명함 제작 사례 크게 보기"><picture><source srcset="/print/img/sample-paper-card.webp" type="image/webp"><img src="/print/img/sample-paper-card.jpg" alt="특수지 명함 제작 사례" width="465" height="375" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="work-05" data-no="05" data-src="/print/img/work-05.jpg" data-ttl="네일트리 가격표" data-sub="손젤 40,000 · 발젤 50,000 · 네일트리" data-alt="네일트리 가격표 — 손젤 40,000, 발젤 50,000" aria-label="네일트리 가격표 크게 보기"><picture><source srcset="/print/img/work-05.webp" type="image/webp"><img src="/print/img/work-05.jpg" alt="네일트리 가격표 — 손젤 40,000, 발젤 50,000" width="464" height="1100" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-paper-envelope" data-src="/print/img/sample-paper-envelope.jpg" data-ttl="봉투 제작 사례" data-sub="대봉투" data-alt="대봉투 제작 사례" aria-label="봉투 제작 사례 크게 보기"><picture><source srcset="/print/img/sample-paper-envelope.webp" type="image/webp"><img src="/print/img/sample-paper-envelope.jpg" alt="대봉투 제작 사례" width="357" height="327" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-paper-flyer" data-src="/print/img/sample-paper-flyer.jpg" data-ttl="전단지 제작 사례" data-sub="전단지" data-alt="전단지 제작 사례" aria-label="전단지 제작 사례 크게 보기"><picture><source srcset="/print/img/sample-paper-flyer.webp" type="image/webp"><img src="/print/img/sample-paper-flyer.jpg" alt="전단지 제작 사례" width="177" height="195" loading="lazy" decoding="async"></picture></button>
+  </div>
+</div>
 <div class="pgroups">
 <section class="pgroup">
   <div class="pg-head"><h4>명함</h4></div>
@@ -570,6 +697,15 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
 
 <article class="pcard" id="sticker">
   <header class="pcard-head"><div class="pbar"><span class="pno">04</span><h3>스티커</h3></div><p class="ptag">작은 스티커 하나로도 브랜드를 특별하게</p></header>
+<div class="wstrip">
+  <div class="wstrip-head"><p class="wstrip-t">제작 사례 <small>스티커 시공 예시</small></p></div>
+  <div class="wrow h-m">
+    <button class="wtile" type="button" data-id="sample-sticker-1" data-src="/print/img/sample-sticker-1.jpg" data-ttl="스티커 시공 예시 1" data-sub="매장 유리 스티커" data-alt="매장 스티커 시공 예시 1" aria-label="스티커 시공 예시 1 크게 보기"><picture><source srcset="/print/img/sample-sticker-1.webp" type="image/webp"><img src="/print/img/sample-sticker-1.jpg" alt="매장 스티커 시공 예시 1" width="339" height="318" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-sticker-2" data-src="/print/img/sample-sticker-2.jpg" data-ttl="스티커 시공 예시 2" data-sub="매장 유리 스티커" data-alt="매장 스티커 시공 예시 2" aria-label="스티커 시공 예시 2 크게 보기"><picture><source srcset="/print/img/sample-sticker-2.webp" type="image/webp"><img src="/print/img/sample-sticker-2.jpg" alt="매장 스티커 시공 예시 2" width="339" height="318" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-sticker-3" data-src="/print/img/sample-sticker-3.jpg" data-ttl="스티커 시공 예시 3" data-sub="매장 유리 스티커" data-alt="매장 스티커 시공 예시 3" aria-label="스티커 시공 예시 3 크게 보기"><picture><source srcset="/print/img/sample-sticker-3.webp" type="image/webp"><img src="/print/img/sample-sticker-3.jpg" alt="매장 스티커 시공 예시 3" width="339" height="318" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-sticker-4" data-src="/print/img/sample-sticker-4.jpg" data-ttl="스티커 시공 예시 4" data-sub="매장 유리 스티커" data-alt="매장 스티커 시공 예시 4" aria-label="스티커 시공 예시 4 크게 보기"><picture><source srcset="/print/img/sample-sticker-4.webp" type="image/webp"><img src="/print/img/sample-sticker-4.jpg" alt="매장 스티커 시공 예시 4" width="339" height="318" loading="lazy" decoding="async"></picture></button>
+  </div>
+</div>
 <p class="punit">단위: 원</p>
 <table class="ptable list"><colgroup><col style="width:58%"><col style="width:42%"></colgroup>
 <thead><tr><th>규격 (cm)</th><th>1장</th></tr></thead>
@@ -588,6 +724,15 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
   <header class="pcard-head"><div class="pbar"><span class="pno">05</span><h3>실외 배너 <span class="sfx">(매쉬)</span></h3></div><p class="ptag">플라스틱(PET) 또는 메쉬 현수막</p></header>
 <p class="pmat">매쉬 1000denier · 4개 모서리 아일렛</p>
 <div class="pfeat"><span>가볍고 튼튼한 거치대</span><span>실외용 내구성 소재</span><span>사이즈별 다양한 옵션</span></div>
+<div class="wstrip">
+  <div class="wstrip-head"><p class="wstrip-t">실제 납품 시안 <small>2층 안내 · 도매가격 배너</small></p><a class="wmore" href="#works">납품 시안 7종 ↑</a></div>
+  <div class="wrow h-xl">
+    <button class="wtile" type="button" data-id="work-06" data-no="06" data-src="/print/img/work-06.jpg" data-ttl="으뜸+안경 2층 안내" data-sub="안경 1시간 완성! · 으뜸+안경" data-alt="으뜸+안경 2층 안내 배너 — 안경 1시간 완성!" aria-label="으뜸+안경 2층 안내 크게 보기"><picture><source srcset="/print/img/work-06.webp" type="image/webp"><img src="/print/img/work-06.jpg" alt="으뜸+안경 2층 안내 배너 — 안경 1시간 완성!" width="364" height="1098" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="work-07" data-no="07" data-src="/print/img/work-07.jpg" data-ttl="으뜸+안경 도매가격" data-sub="2층 매장 도매가격 안내 · 으뜸+안경" data-alt="으뜸+안경 도매가격 배너 — 2층 매장 도매가격 안내" aria-label="으뜸+안경 도매가격 크게 보기"><picture><source srcset="/print/img/work-07.webp" type="image/webp"><img src="/print/img/work-07.jpg" alt="으뜸+안경 도매가격 배너 — 2층 매장 도매가격 안내" width="392" height="1098" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-stand-cafe" data-src="/print/img/sample-stand-cafe.jpg" data-ttl="배너 거치대 예시 · 카페" data-sub="CAFE OPEN EVENT" data-alt="CAFE OPEN EVENT 배너 거치대 예시" aria-label="배너 거치대 예시 · 카페 크게 보기"><picture><source srcset="/print/img/sample-stand-cafe.webp" type="image/webp"><img src="/print/img/sample-stand-cafe.jpg" alt="CAFE OPEN EVENT 배너 거치대 예시" width="261" height="618" loading="lazy" decoding="async"></picture></button>
+    <button class="wtile" type="button" data-id="sample-stand-brunch" data-src="/print/img/sample-stand-brunch.jpg" data-ttl="배너 거치대 예시 · 브런치" data-sub="BRUNCH CAFE" data-alt="BRUNCH CAFE 배너 거치대 예시" aria-label="배너 거치대 예시 · 브런치 크게 보기"><picture><source srcset="/print/img/sample-stand-brunch.webp" type="image/webp"><img src="/print/img/sample-stand-brunch.jpg" alt="BRUNCH CAFE 배너 거치대 예시" width="267" height="621" loading="lazy" decoding="async"></picture></button>
+  </div>
+</div>
 <p class="punit">단위: 원</p>
 <table class="ptable list"><colgroup><col style="width:60%"><col style="width:40%"></colgroup>
 <thead><tr><th>매쉬 배너 가격</th><th>1장</th></tr></thead>
@@ -677,6 +822,76 @@ footer.pfoot-wrap{background:linear-gradient(180deg,#0d2342,#07182c);color:#b9cd
     <p>전화 <a href="tel:01035642312">010-3564-2312</a> · <a href="https://tops75.co.kr">tops75.co.kr</a></p>
   </div>
 </footer>
+
+<!-- 실제 납품 시안 확대 보기 -->
+<div class="lb" id="lb" hidden>
+  <div class="lb-dim" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-label="실제 납품 시안 크게 보기">
+    <figure class="lb-fig">
+      <img class="lb-img" id="lbImg" alt="">
+      <figcaption class="lb-cap"><span class="lb-no" id="lbNo"></span><b class="lb-ttl" id="lbTtl"></b><span class="lb-sub" id="lbSub"></span></figcaption>
+    </figure>
+  </div>
+  <button type="button" class="lb-btn lb-close" data-lb-close aria-label="닫기">✕</button>
+  <button type="button" class="lb-btn lb-prev" data-lb-step="-1" aria-label="이전 시안">‹</button>
+  <button type="button" class="lb-btn lb-next" data-lb-step="1" aria-label="다음 시안">›</button>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb');
+  if(!lb) return;
+  var img=document.getElementById('lbImg'), noEl=document.getElementById('lbNo'), ttlEl=document.getElementById('lbTtl'), subEl=document.getElementById('lbSub');
+  var triggers=[].slice.call(document.querySelectorAll('[data-id]'));
+  var seen={}, items=[], index={};
+  triggers.forEach(function(el){
+    var id=el.getAttribute('data-id');
+    if(!id || seen[id]) return;
+    seen[id]=1;
+    index[id]=items.length;
+    items.push({src:el.getAttribute('data-src'), no:el.getAttribute('data-no')||'', ttl:el.getAttribute('data-ttl')||'', sub:el.getAttribute('data-sub')||'', alt:el.getAttribute('data-alt')||el.getAttribute('data-ttl')||''});
+  });
+  if(!items.length) return;
+  var cur=0, last=null, closeBtn=lb.querySelector('.lb-close');
+  function render(i){
+    cur=(i+items.length)%items.length;
+    var it=items[cur];
+    img.setAttribute('src', it.src);
+    img.setAttribute('alt', it.alt);
+    noEl.textContent=it.no;
+    ttlEl.textContent=it.ttl;
+    subEl.textContent=it.sub;
+  }
+  function open(el){
+    last=el;
+    var id=el.getAttribute('data-id');
+    render(index[id]||0);
+    lb.hidden=false;
+    document.documentElement.classList.add('lb-open');
+    closeBtn.focus();
+  }
+  function close(){
+    lb.hidden=true;
+    document.documentElement.classList.remove('lb-open');
+    if(last && last.focus) last.focus();
+  }
+  triggers.forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); open(el); });
+  });
+  lb.addEventListener('click', function(e){
+    var t=e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('[data-lb-close]')){ close(); return; }
+    var step=t.closest('[data-lb-step]');
+    if(step) render(cur + parseInt(step.getAttribute('data-lb-step'),10));
+  });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key==='Escape'){ close(); }
+    else if(e.key==='ArrowLeft'){ render(cur-1); }
+    else if(e.key==='ArrowRight'){ render(cur+1); }
+  });
+})();
+</script>
 
 </body>
 </html>
