@@ -159,7 +159,11 @@
   }
   .bar .inner{max-width:520px;margin:0 auto;display:flex;gap:8px}
   .bar a{flex:1;text-align:center;text-decoration:none;padding:13px;border-radius:12px;font-size:13.5px;font-weight:600}
+  /* 휴대폰 목업(iframe) 안에서만 스크롤바 숨김 — 휠·터치 스크롤은 그대로 동작 */
+  html.in-mockup,html.in-mockup body{scrollbar-width:none;-ms-overflow-style:none}
+  html.in-mockup::-webkit-scrollbar,html.in-mockup body::-webkit-scrollbar,html.in-mockup *::-webkit-scrollbar{display:none;width:0;height:0}
 </style>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('in-mockup')}catch(e){document.documentElement.classList.add('in-mockup')}</script>
 </head>
 <body onselectstart="return false" ondragstart="return false">
 
