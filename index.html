@@ -531,6 +531,13 @@ html{scroll-behavior:smooth}
 .done-badge{justify-self:start;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;
   letter-spacing:.02em;color:#0c5a3a;background:#e7f7ef;border:1px solid #b8e4cf;border-radius:999px;padding:7px 13px}
 .done-badge::before{content:"✓";font-weight:900}
+.save-badge{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;line-height:1.5;
+  letter-spacing:-.01em;color:#fff;background:linear-gradient(180deg,#1b7a5e,#134E4A);border-radius:13px;padding:12px 15px;
+  box-shadow:0 10px 20px -14px rgba(19,78,74,.85)}
+.save-badge[hidden]{display:none}
+.save-fail{display:block;margin:0;padding:12px 14px;border-radius:12px;background:#fff6e8;border:1.5px solid #f0cf94;
+  color:#7a4a05;font-size:15.5px;font-weight:700;line-height:1.55}
+.save-fail[hidden]{display:none}
 .done-card h3{font-size:clamp(22px,5vw,26px);line-height:1.35;font-weight:900;color:var(--ink);letter-spacing:-.028em}
 .done-desc{font-size:16.5px;line-height:1.68;color:var(--body)}
 .apply-summary{
@@ -934,6 +941,7 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 
     <div class="apply-card">
       <form id="applyForm" novalidate>
+        <input type="text" id="apWebsite" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="af-field">
           <label for="apName">가게 이름 <span class="req">*</span></label>
           <input id="apName" name="shop" type="text" autocomplete="organization" placeholder="간판에 쓰는 이름 그대로" maxlength="40" required>
@@ -996,6 +1004,8 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
       </form>
 
       <div class="done-card" id="applyDone" hidden>
+        <div class="save-badge" id="saveBadge" role="status" hidden>✅ 접수 내용이 정상적으로 저장되었습니다. 곧 연락드리겠습니다!</div>
+        <p class="save-fail" id="saveFail" role="alert" hidden>자동 전송이 지연되었습니다. 아래 문자·카톡 버튼으로 바로 보내 주세요.</p>
         <span class="done-badge">접수 내용 정리 완료</span>
         <h3>접수 내용을 정리했어요</h3>
         <p class="done-desc">아래 내용을 문자나 카톡으로 보내 주시면 확인한 뒤 시안 링크를 보내 드립니다.</p>
@@ -1078,8 +1088,14 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
   var menuEl = document.getElementById('apMenu');
   var noteEl = document.getElementById('apNote');
   var menuWrap = document.getElementById('menuTextWrap');
+  var submitBtn = document.getElementById('applySubmit');
+  var saveBadge = document.getElementById('saveBadge');
+  var saveFail = document.getElementById('saveFail');
+  var websiteEl = document.getElementById('apWebsite');
+  var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzP4vRg9bwcU1YLvAmIouSFuORODhI1sNaYDQkJuiZm7-J2A65ETsOsJJG4g0V02h2KZg/exec';
   var lastSummary = '';
   var toastTimer = null;
+  var submitting = false;
 
   function showToast(msg){
     toastEl.textContent = msg;
@@ -1185,12 +1201,54 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
     lines.push('개인정보 수집·이용 동의: 예');
     lastSummary = lines.join('\n');
 
+    // 중복 제출 방지
+    if (submitting) return;
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '접수 중...';
+
     summaryEl.textContent = lastSummary;
     smsBtn.href = 'sms:01035642312?body=' + encodeURIComponent(lastSummary);
-    form.hidden = true;
-    doneEl.hidden = false;
-    doneEl.scrollIntoView({behavior:'smooth', block:'start'});
-    showToast('접수 내용을 정리했어요. 문자나 카톡으로 보내 주세요.');
+
+    // 구글 시트 자동 저장 + Gmail 알림 (Apps Script 웹 앱으로 POST)
+    var params = new URLSearchParams();
+    params.append('shop', shop);
+    params.append('contact', contact);
+    params.append('industry', industry);
+    params.append('needs', needs.length ? needs.join(', ') : '상담 후 정하기');
+    params.append('photoMethod', method || '문자로 사진 보낼게요');
+    params.append('menu', method === '아래에 간단히 적을게요' ? menuText : '');
+    params.append('note', note);
+    params.append('agree', agreeEl.checked ? '예' : '아니오');
+    params.append('website', websiteEl ? websiteEl.value : '');
+
+    var saveTimer = null;
+    var finishOnce = false;
+    var finish = function(ok){
+      if (finishOnce) return;
+      finishOnce = true;
+      clearTimeout(saveTimer);
+      submitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = '접수 내용 정리해서 보내기';
+      saveBadge.hidden = !ok;
+      saveFail.hidden = !!ok;
+      form.hidden = true;
+      doneEl.hidden = false;
+      doneEl.scrollIntoView({behavior:'smooth', block:'start'});
+      showToast(ok ? '접수 내용이 저장되었어요. 곧 연락드리겠습니다.' : '자동 전송이 지연되었습니다. 아래 문자·카톡 버튼을 눌러 주세요.');
+    };
+    saveTimer = setTimeout(function(){ finish(false); }, 9000);
+    fetch(WEB_APP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: params.toString()
+    }).then(function(){
+      finish(true);
+    }).catch(function(){
+      finish(false);
+    });
   });
 
   kakaoBtn.addEventListener('click', function(){
@@ -1201,6 +1259,8 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
   copyAgainBtn.addEventListener('click', function(){ copySummary(false); });
   editAgainBtn.addEventListener('click', function(){
     doneEl.hidden = true;
+    saveBadge.hidden = true;
+    saveFail.hidden = true;
     form.hidden = false;
     clearErr();
     form.scrollIntoView({behavior:'smooth', block:'start'});
