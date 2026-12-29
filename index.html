@@ -418,6 +418,52 @@ h1 .hl{color:#a3cbff;display:inline-block}
 .faq details[open] summary::after{content:"−";background:var(--blue);color:#fff}
 .faq .a{font-size:16.5px;line-height:1.78;color:var(--body);padding:0 19px 19px;margin-top:-2px}
 
+/* ============ DELIVERABLES — 알짜 7종 ============ */
+#deliverables{background:var(--slate);scroll-margin-top:16px}
+.deliv{list-style:none;padding:0;display:grid;gap:11px;margin-top:26px;grid-template-columns:1fr}
+.deliv-card{
+  position:relative;display:flex;gap:14px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+  padding:16px 16px 16px 15px;box-shadow:var(--shadow-soft);
+}
+.deliv-card.lead{
+  border-color:#c9dcf4;background:linear-gradient(180deg,#ffffff 0%,#f4f9ff 100%);
+  box-shadow:var(--shadow-card);
+}
+.deliv-no{
+  flex:0 0 auto;width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:Marcellus,serif;font-size:16px;letter-spacing:.04em;line-height:1;
+  color:#fff;background:linear-gradient(160deg,#1b4478,#0a1c36);
+  box-shadow:0 8px 14px -10px rgba(10,28,54,.85);
+}
+.deliv-card.lead .deliv-no{
+  background:linear-gradient(180deg,#f2d46a,var(--gold));color:#20260f;
+  box-shadow:0 8px 14px -10px rgba(136,102,20,.7);
+}
+.deliv-tx{min-width:0;flex:1}
+.deliv-tit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.deliv-tit b{font-size:17.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+.deliv-tit em{
+  font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1.2;
+  color:var(--blue);background:var(--ice);border:1px solid #d5e5f8;border-radius:999px;padding:4px 9px;
+  white-space:nowrap;
+}
+.deliv-tx p{font-size:16px;line-height:1.58;color:var(--body);margin-top:4px}
+.deliv-more{
+  display:flex;gap:10px;align-items:flex-start;margin-top:16px;
+  padding:15px 16px;border-radius:var(--r-md);
+  background:#fff8e6;border:1px solid #f1dda6;border-left:4px solid var(--gold);
+  font-size:16px;line-height:1.62;font-weight:700;color:#5f4504;
+}
+.deliv-more .ic{width:22px;height:22px;margin-top:1px;color:#a67c0f}
+@media (min-width:700px){
+  .deliv{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .deliv-card.lead{grid-column:1 / -1}
+  .deliv-card.lead .deliv-tit b{font-size:19px}
+  .deliv-card.lead .deliv-tx p{font-size:16.5px}
+}
+
 /* ============ CONTACT ============ */
 #contact{scroll-margin-top:20px}
 .contact-card{
@@ -1058,6 +1104,73 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
         <div class="a">아래 <a href="#apply" style="color:var(--blue);font-weight:800">1분 제작 접수</a>에 가게 이름과 연락처만 적어 주세요. 확인한 뒤 시안 링크를 문자나 카톡으로 보내 드립니다.</div>
       </details>
     </div>
+  </div>
+</section>
+
+<section class="sec sec-slate" id="deliverables">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-en">DELIVERABLES · 7 ITEMS</span>
+      <h2>사장님은 사진만 보내세요,<br><span class="mk">필요한 알짜 7종</span>을 한 번에</h2>
+      <p class="sec-desc">복잡한 매뉴얼이나 셀프 편집 화면은 뺐습니다. 현장에서 바로 쓰는 7가지로 깔끔하게 챙겨 드립니다.</p>
+    </div>
+
+    <ol class="deliv" aria-label="탑신디 알짜 7종 납품 구성">
+      <li class="deliv-card lead">
+        <span class="deliv-no" aria-hidden="true">01</span>
+        <div class="deliv-tx">
+          <div class="deliv-tit"><b>모바일 홈페이지·메뉴판</b><em>웹 페이지</em></div>
+          <p>QR 찍으면 바로 열리는 우리 가게 안내판</p>
+        </div>
+      </li>
+      <li class="deliv-card">
+        <span class="deliv-no" aria-hidden="true">02</span>
+        <div class="deliv-tx">
+          <div class="deliv-tit"><b>QR 이미지 2종</b><em>PNG · PDF</em></div>
+          <p>매장용·홍보용 고해상도 파일 포함</p>
+        </div>
+      </li>
+      <li class="deliv-card">
+        <span class="deliv-no" aria-hidden="true">03</span>
+        <div class="deliv-tx">
+          <div class="deliv-tit"><b>납품 안내서 1장</b><em>PDF 1장</em></div>
+          <p>받은 파일과 사용·수정 방법 한 장 요약</p>
+        </div>
+      </li>
+      <li class="deliv-card">
+        <span class="deliv-no" aria-hidden="true">04</span>
+        <div class="deliv-tx">
+          <div class="deliv-tit"><b>A4 출입문·카운터 포스터</b><em>인쇄용 PDF</em></div>
+          <p>큰 글씨로 바로 찍히는 안내 포스터</p>
+        </div>
+      </li>
+      <li class="deliv-card">
+        <span class="deliv-no" aria-hidden="true">05</span>
+        <div class="deliv-tx">
+          <div class="deliv-tit"><b>A5 아크릴 세로판 삽입지</b><em>148×210mm</em></div>
+          <p>물기·기름기에 강한 세로형 테이블·카운터 안내판</p>
+        </div>
+      </li>
+      <li class="deliv-card">
+        <span class="deliv-no" aria-hidden="true">06</span>
+        <div class="deliv-tx">
+          <div class="deliv-tit"><b>와이파이 + 메뉴 QR POP</b><em>인쇄용 PDF</em></div>
+          <p>와이파이 문의 줄이는 한 장 안내판</p>
+        </div>
+      </li>
+      <li class="deliv-card">
+        <span class="deliv-no" aria-hidden="true">07</span>
+        <div class="deliv-tx">
+          <div class="deliv-tit"><b>옆 가게 소개 쿠폰</b><em>PDF · 이미지</em></div>
+          <p>지인 가게 소개용 감사 쿠폰 디자인</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="deliv-more">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>실물 인쇄·코팅·아크릴 거치대·다국어(영·일·중)·네이버 플레이스 정리도 함께 상담하실 수 있습니다.</span>
+    </p>
   </div>
 </section>
 
