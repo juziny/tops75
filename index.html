@@ -280,6 +280,50 @@ h1 .hl{color:#a3cbff;display:inline-block}
 .qrbox b{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--ink);margin-bottom:3px;font-weight:800}
 .qrbox span{display:block;font-size:16px;color:var(--body);line-height:1.55}
 
+/* ============ DIFFERENCE — QR코드만 만들어 주는 곳이 아닙니다 ============ */
+#difference{padding-top:clamp(30px,5vw,48px)}
+.diff{
+  position:relative;overflow:hidden;border-radius:var(--r-xl);
+  padding:clamp(24px,5vw,36px) clamp(20px,4.5vw,32px);
+  color:#eef5ff;
+  background:
+    radial-gradient(540px 250px at 88% -14%,rgba(224,185,63,.24),rgba(224,185,63,0) 62%),
+    linear-gradient(158deg,#123b70 0%,#0e2b52 58%,#0a2140 100%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 44px -30px rgba(6,20,38,.6);
+}
+.diff-tag{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.12em;
+  color:#20260f;background:linear-gradient(180deg,#f2d46a,var(--gold));
+  border-radius:999px;padding:6px 12px;box-shadow:0 8px 18px -10px rgba(0,0,0,.7);
+}
+.diff h2{font-size:clamp(24px,6.2vw,33px);line-height:1.34;font-weight:900;color:#fff;margin:14px 0 0;letter-spacing:-.03em}
+.diff h2 .hl{color:#ffd86b}
+.diff-lead{font-size:16.5px;line-height:1.66;color:#c6dcf7;margin:10px 0 0;font-weight:600;letter-spacing:-.01em}
+.diff-lead b{color:#fff;font-weight:800}
+.diff-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}
+.diff-list li{
+  display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border-radius:15px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  font-size:16.5px;line-height:1.58;font-weight:600;color:#e9f1fc;letter-spacing:-.01em;
+}
+.diff-no{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#f2d46a,var(--gold));color:#20260f;
+  font-size:13.5px;font-weight:900;line-height:1;margin-top:-1px;
+  box-shadow:0 6px 12px -8px rgba(0,0,0,.6);
+}
+.diff-tx{min-width:0}
+.diff-tx b{color:#ffd86b;font-weight:800}
+.diff-price{
+  margin:16px 0 0;padding:14px 15px;border-radius:15px;background:#fff;color:#0e2b52;
+  font-size:16.5px;line-height:1.55;font-weight:800;text-align:center;letter-spacing:-.015em;
+  box-shadow:0 14px 26px -18px rgba(0,0,0,.65);
+}
+.diff-price b{color:#1b539b;font-weight:900}
+.diff-price .dp-keep{white-space:nowrap}
+.diff-cond{margin:9px 0 0;font-size:13px;line-height:1.55;color:#a9c1dd;text-align:center;font-weight:600}
+
 /* ============ IN-STORE SHOTS ============ */
 .shots{display:grid;gap:16px;margin-top:26px;grid-template-columns:1fr}
 .shot{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
@@ -821,6 +865,24 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 </section>
 
 <main>
+<section class="sec sec-white" id="difference">
+  <div class="wrap">
+    <div class="diff">
+      <span class="diff-tag">탑신디 QR 안내판</span>
+      <h2>QR코드만 만들어 주는 곳이<br><span class="hl">아닙니다.</span></h2>
+      <p class="diff-lead">QR 이미지에서 끝나지 않고, 손님이 가게를 알게 되는 <b>모바일 가게 페이지</b>까지 만들어 드립니다.</p>
+      <ol class="diff-list" aria-label="탑신디가 만들어 드리는 것">
+        <li><span class="diff-no" aria-hidden="true">1</span><span class="diff-tx">가게의 <b>메뉴와 가격</b>을 보기 쉽게 정리해 드립니다.</span></li>
+        <li><span class="diff-no" aria-hidden="true">2</span><span class="diff-tx"><b>소개 · 위치 · 영업시간</b>을 한곳에 모아 드립니다.</span></li>
+        <li><span class="diff-no" aria-hidden="true">3</span><span class="diff-tx"><b>인스타 · 블로그 · 전화 · 지도 연결</b>까지 한 번에 구성합니다.</span></li>
+        <li><span class="diff-no" aria-hidden="true">4</span><span class="diff-tx"><b>제작 후 6개월 간단 수정 지원</b>, 관리가 번거로운 부분만 편하게 맡기세요.</span></li>
+      </ol>
+      <p class="diff-price">제작비 <b>10만 원</b> · 월 유지비 <b>0원</b> · <span class="dp-keep">QR 이미지 <b>2종</b> 포함</span></p>
+      <p class="diff-cond">기본 주소 기준 · 개인 도메인 연결과 실물 인쇄물은 별도입니다.</p>
+    </div>
+  </div>
+</section>
+
 <section class="sec sec-white" id="portfolio">
   <div class="wrap">
     <div class="sec-head">
