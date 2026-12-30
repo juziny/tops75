@@ -517,6 +517,116 @@ h1 .hl{color:#a3cbff;display:inline-block}
   .deliv-card.lead .deliv-tx p{font-size:16.5px}
 }
 
+/* ============ PRICING & PAYMENT — 상품·결제 연결 ============ */
+#pricing{background:var(--slate);scroll-margin-top:16px}
+.price-main{
+  margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);
+  padding:clamp(22px,4.6vw,32px) clamp(16px,4vw,28px);box-shadow:var(--shadow-card);
+  position:relative;overflow:hidden;
+}
+.price-main::before{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;width:96px;height:4px;
+  border-radius:0 0 5px 5px;background:linear-gradient(90deg,#2f74c9,#6aa9ea);
+}
+.pm-tag{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.1em;
+  color:#fff;background:linear-gradient(135deg,#17395f,#0a1c36);border-radius:999px;padding:6px 12px;
+  line-height:1.25;box-shadow:0 8px 16px -10px rgba(10,28,54,.85);
+}
+.pm-tag.gold{color:#20260f;background:linear-gradient(180deg,#f2d46a,var(--gold));
+  box-shadow:0 8px 16px -10px rgba(136,102,20,.7)}
+.price-main h3,.price-sub h3{
+  font-size:clamp(21px,5vw,26px);line-height:1.35;font-weight:900;color:var(--ink);
+  letter-spacing:-.028em;margin:12px 0 0;
+}
+.price-main h3 span{display:block;font-size:15.5px;font-weight:700;color:var(--body);letter-spacing:-.01em;margin-top:2px}
+.pm-desc,.ps-desc{font-size:16px;line-height:1.65;color:var(--body);margin-top:8px}
+.pm-opts{display:grid;gap:12px;margin-top:18px;grid-template-columns:1fr}
+.pm-opt{
+  display:flex;flex-direction:column;min-width:0;background:#fff;
+  border:1.5px solid #d5e2f1;border-radius:var(--r-lg);padding:18px 16px 16px;
+}
+.pm-opt.rec{
+  border-color:#2f74c9;background:linear-gradient(180deg,#f6faff,#e9f2fd);
+  box-shadow:0 14px 26px -20px rgba(31,95,174,.55);
+}
+.po-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.po-top b{font-size:18.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+.po-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:900;letter-spacing:.04em;
+  border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap}
+.po-badge.rec{color:#fff;background:linear-gradient(180deg,#2f74c9,#1b539b)}
+.po-badge.alt{color:#6b4c00;background:#fff3d1;border:1px solid #f1d58e}
+.po-price{display:flex;align-items:baseline;gap:4px;margin-top:8px;line-height:1.12;color:#1b539b}
+.po-price strong{font-size:clamp(32px,8vw,40px);font-weight:900;letter-spacing:-.035em}
+.po-price span{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.pm-opt:not(.rec) .po-price{color:var(--ink)}
+.po-sub{font-size:15px;line-height:1.5;font-weight:700;color:var(--body);margin-top:4px}
+.po-list{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:5px}
+.po-list li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.55;color:var(--body)}
+.po-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-weight:900;font-size:13px}
+.po-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;
+  margin-top:auto;border-radius:14px;text-decoration:none;text-align:center;
+  font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.po-btn:hover{transform:translateY(-1px)}
+.po-btn.main{background:linear-gradient(180deg,#2f74c9,#1b539b);color:#fff;border:1px solid #1a4f95;
+  box-shadow:0 10px 20px -14px rgba(31,95,174,.85)}
+.po-btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line-2);box-shadow:var(--shadow-soft)}
+.po-btn.kakao{background:linear-gradient(180deg,#ffe83f,#fee500);color:#3c1e1e;border:1px solid #ecd400;
+  box-shadow:0 12px 22px -16px rgba(0,0,0,.4)}
+.pm-note{font-size:13.5px;line-height:1.62;color:var(--muted);margin-top:14px}
+
+.price-sub{
+  margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);
+  padding:clamp(22px,4.6vw,30px) clamp(16px,4vw,26px);box-shadow:var(--shadow-card);
+  position:relative;overflow:hidden;
+}
+.price-sub::before{
+  content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--gold),#f2d46a 55%,rgba(224,185,63,.18));
+}
+.ps-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;justify-content:space-between;margin-top:12px}
+.ps-head > div:first-child{min-width:0;flex:1 1 190px}
+.price-sub h3{margin-top:10px}
+.ps-price{flex:0 0 auto;text-align:right}
+.ps-price p{display:flex;align-items:baseline;justify-content:flex-end;gap:4px;color:#123b70;line-height:1.1}
+.ps-price strong{font-size:clamp(30px,7.4vw,38px);font-weight:900;letter-spacing:-.035em}
+.ps-price span{font-size:17px;font-weight:800}
+.ps-price small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:3px}
+.ps-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px;grid-template-columns:1fr}
+.ps-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;
+  background:#f7faff;border:1px solid #e1ebf8}
+.ps-no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#1b4478,#0a1c36);color:#fff;font-size:13.5px;font-weight:900;line-height:1;margin-top:1px}
+.ps-list .ps-tx{min-width:0}
+.ps-list b{display:block;font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.42;letter-spacing:-.018em}
+.ps-list .ps-tx span{display:block;font-size:15px;line-height:1.5;color:var(--body);margin-top:2px}
+.ps-warn{
+  display:flex;gap:11px;align-items:flex-start;margin:16px 0 0;padding:15px 16px;border-radius:15px;
+  background:#fff6da;border:2px solid var(--gold);border-left:7px solid var(--gold);
+  font-size:16.5px;line-height:1.62;font-weight:900;color:#4a3500;letter-spacing:-.01em;
+}
+.ps-warn .ic{width:24px;height:24px;margin-top:2px;color:#9a7100}
+.ps-warn span{min-width:0}
+.ps-excl{font-size:14.5px;line-height:1.6;color:var(--muted);margin-top:10px}
+.ps-actions{display:grid;gap:9px;grid-template-columns:1fr;margin-top:16px}
+.ps-actions .po-btn{margin-top:0}
+.ps-print{margin:16px auto 0}
+.price-notes{
+  list-style:none;margin:16px 0 0;padding:15px 16px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:#fff;display:grid;gap:7px;
+}
+.price-notes li{position:relative;padding-left:12px;font-size:13.5px;line-height:1.62;color:var(--muted)}
+.price-notes li::before{content:"·";position:absolute;left:0;top:0;font-weight:900;color:var(--blue-2)}
+.price-more{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--muted);text-align:center}
+@media (min-width:640px){
+  .pm-opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ps-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ps-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* ============ CONTACT ============ */
 #contact{scroll-margin-top:20px}
 .contact-card{
@@ -880,6 +990,92 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
       <p class="diff-price">제작비 <b>10만 원</b> · 월 유지비 <b>0원</b> · <span class="dp-keep">QR 이미지 <b>2종</b> 포함</span></p>
       <p class="diff-cond">기본 주소 기준 · 개인 도메인 연결과 실물 인쇄물은 별도입니다.</p>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing" aria-labelledby="pricingTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-en">PRICE &amp; PAYMENT</span>
+      <h2 id="pricingTitle">상품과 <span class="mk">결제 방법</span></h2>
+      <p class="sec-desc">주력 상품인 <b>QR 모바일 홈페이지</b>와, 가게 홍보에 바로 쓰는 <b>홍보 디자인 단품</b>입니다.</p>
+    </div>
+
+    <article class="price-main" aria-label="주력 상품 QR 모바일 홈페이지">
+      <span class="pm-tag">주력 상품</span>
+      <h3>QR 모바일 홈페이지<span>4개국어 가게 안내판 · 원페이지</span></h3>
+      <p class="pm-desc">메뉴·가격·오시는 길·영업시간·예약까지 한 페이지에. 사진과 가격표만 보내 주시면 됩니다.</p>
+
+      <div class="pm-opts">
+        <div class="pm-opt rec">
+          <div class="po-top"><span class="po-badge rec">추천</span><b>직접 1분 접수</b></div>
+          <div class="po-price"><strong>100,000</strong><span>원</span></div>
+          <p class="po-sub">초기 런칭가 · 수수료 0원</p>
+          <ul class="po-list">
+            <li>시안 먼저 확인 → 마음에 들면 입금</li>
+            <li>월 유지비 0원(기본 주소 기준) · QR 2종 포함</li>
+          </ul>
+          <a class="po-btn main" href="#apply">1분 접수로 신청하기</a>
+        </div>
+        <div class="pm-opt">
+          <div class="po-top"><span class="po-badge alt">크몽</span><b>크몽 안전결제</b></div>
+          <div class="po-price"><strong>99,000</strong><span>원~</span></div>
+          <p class="po-sub">카드 결제 · 플랫폼 안전결제</p>
+          <ul class="po-list">
+            <li>크몽 3단 중 원하는 구성으로 결제</li>
+            <li>카드로 결제하고 싶을 때 편해요</li>
+          </ul>
+          <a class="po-btn ghost" href="https://kmong.com/gig/1006343" target="_blank" rel="noopener">크몽에서 결제하기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="pm-note">크몽 3단(99,000 / 199,000 / 349,000원)은 직접 접수와 구성·수정 조건이 다를 수 있습니다. 부가세 포함 여부는 상담 시 별도로 안내드립니다.</p>
+    </article>
+
+    <article class="price-sub" aria-label="추가 상품 홍보 디자인 단품">
+      <div class="ps-head">
+        <div>
+          <span class="pm-tag gold">추가 상품 · 택 1</span>
+          <h3>홍보 디자인 단품</h3>
+          <p class="ps-desc">가게 홍보에 바로 쓰는 디자인 4종 중 <b>1종을 골라</b> 받으실 수 있습니다.</p>
+        </div>
+        <div class="ps-price">
+          <p><strong>59,000</strong><span>원</span></p>
+          <small>4종 중 1종 선택</small>
+        </div>
+      </div>
+
+      <ul class="ps-list" aria-label="홍보 디자인 단품 4종">
+        <li><span class="ps-no" aria-hidden="true">1</span><div class="ps-tx"><b>신메뉴·할인 이벤트 포스터</b><span>A3/A4 1장 · 인쇄용 PDF + JPG</span></div></li>
+        <li><span class="ps-no" aria-hidden="true">2</span><div class="ps-tx"><b>배너·현수막 디자인</b><span>1종 · 실물 출력은 별도</span></div></li>
+        <li><span class="ps-no" aria-hidden="true">3</span><div class="ps-tx"><b>SNS·당근 홍보 이미지 3종 세트</b><span>1:1 정사각형 이미지 3장</span></div></li>
+        <li><span class="ps-no" aria-hidden="true">4</span><div class="ps-tx"><b>명함·쿠폰·리뷰 안내 카드</b><span>1종 · QR 포함 가능</span></div></li>
+      </ul>
+
+      <p class="ps-warn" role="note">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l9 16H3l9-16z"/><path d="M12 9.6v4.6M12 17h.01"/></svg>
+        <span>완성 파일(PDF·JPG·PNG)만 드립니다. 편집 원본 파일(AI·PSD·Figma 등)은 제공하지 않으며, 실물 인쇄·배송비는 추가 요금입니다.</span>
+      </p>
+      <p class="ps-excl">로고 제작 · 다페이지 브로슈어 · 대량 메뉴판 리디자인은 별도 문의해 주세요.</p>
+
+      <div class="ps-actions">
+        <a class="po-btn main" href="#apply">1분 접수로 신청하기</a>
+        <a class="po-btn kakao" href="https://open.kakao.com/o/swtcsC2i" target="_blank" rel="noopener">카톡으로 문의하기</a>
+      </div>
+      <p class="pm-note">1분 접수 시 ‘요청하실 것’ 칸에 원하시는 디자인(1~4번)을 적어 주세요.</p>
+
+      <a class="print-cta ps-print" href="/print/">
+        <span class="pc-ic" aria-hidden="true">🖨️</span>
+        <span class="pc-t"><b>인쇄·배너 단가표 보기</b><span>배너·현수막·명함·포스터 실물 인쇄 단가를 확인하세요</span></span>
+        <span class="pc-ar" aria-hidden="true">→</span>
+      </a>
+    </article>
+
+    <ul class="price-notes" aria-label="가격·결제 안내 유의사항">
+      <li>고객님이 주신 사진·자료를 기준으로 제작합니다. 출장 촬영·광고비·개인 도메인 비용은 별도입니다.</li>
+      <li>직접 접수와 크몽 결제는 구성·수정 기준이 서로 다를 수 있습니다. 크몽은 개인회원 판매자로 세금계산서 발행이 어렵습니다.</li>
+      <li>부가세 포함 여부는 상담·안내 시 별도로 알려 드립니다. 표시된 금액은 초기 런칭가 기준이며 추후 조정될 수 있습니다.</li>
+    </ul>
+    <p class="price-more">SNS 홍보 이미지·월간 운영은 별도 상담 문의해 주세요.</p>
   </div>
 </section>
 
