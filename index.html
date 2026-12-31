@@ -930,6 +930,34 @@ html{scroll-behavior:smooth}
   .print-cta .pc-t b{font-size:17px}
   .print-cta .pc-t span{font-size:14px}
 }
+
+/* ============ 소개 영상 (#intro) ============ */
+.intro-media{display:flex;flex-direction:column;align-items:center;margin-top:26px}
+.intro-frame{
+  position:relative;width:min(315px,76vw);aspect-ratio:9/16;margin:0;
+  border-radius:24px;overflow:hidden;background:#0a1c36;
+  box-shadow:0 0 0 1px rgba(15,39,71,.14),0 26px 48px -26px rgba(6,20,38,.62),0 10px 20px -14px rgba(6,20,38,.35);
+}
+.intro-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0a1c36}
+.intro-sound{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  margin-top:16px;min-height:46px;padding:10px 22px;
+  border-radius:999px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink);
+  font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;
+  box-shadow:var(--shadow-soft);cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+.intro-sound:hover{transform:translateY(-1px);border-color:#9cc0e8}
+.intro-sound[aria-pressed="true"]{background:linear-gradient(180deg,#f4f9ff,#e9f2fd);border-color:#bfd8f4;color:#123b70}
+.intro-cta{
+  display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:54px;
+  margin-top:14px;padding:14px 20px;border-radius:14px;text-decoration:none;text-align:center;
+  background:linear-gradient(180deg,#2f74c9,#1b539b);color:#fff;border:1px solid #1a4f95;
+  font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.01em;
+  box-shadow:0 12px 24px -16px rgba(31,95,174,.85);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.intro-cta:hover{transform:translateY(-1px)}
 </style>
 <script>
 /* 미리보기는 항상 한국어로 (같은 탭의 언어 설정 공유 방지) */
@@ -1153,6 +1181,47 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
     </a>
   </div>
 </section>
+
+<section class="sec sec-slate" id="intro" aria-labelledby="introTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-en">INTRO VIDEO</span>
+      <h2 id="introTitle">탑신디 <span class="mk">소개 영상</span></h2>
+      <p class="sec-desc">15초 · 처음엔 소리 없이 자동 재생돼요</p>
+    </div>
+    <div class="intro-media">
+      <figure class="intro-frame">
+        <video id="introVideo" autoplay muted loop playsinline preload="metadata" poster="assets/tops75_intro_poster.jpg" width="720" height="1280" aria-label="탑신디 소개 영상" title="탑신디 소개 영상 — QR 하나로 메뉴·가게안내 바로">
+          <source src="assets/tops75_intro_15s.mp4" type="video/mp4">
+          탑신디 소개 영상입니다. 지금 브라우저에서는 영상을 표시할 수 없습니다.
+        </video>
+      </figure>
+      <button type="button" class="intro-sound" id="introSound" aria-pressed="false" aria-controls="introVideo">🔊 소리 켜기</button>
+      <a class="intro-cta" href="#apply">99,000원으로 신청하기</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var v = document.getElementById('introVideo');
+  var b = document.getElementById('introSound');
+  if (!v || !b) return;
+  function sync(){
+    var on = !v.muted;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '🔇 소리 끄기' : '🔊 소리 켜기';
+  }
+  b.addEventListener('click', function(){
+    v.muted = !v.muted;
+    if (!v.muted) {
+      try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+    }
+    sync();
+  });
+  v.addEventListener('volumechange', sync);
+  sync();
+})();
+</script>
 
 <section class="sec sec-white" id="guide">
   <div class="wrap">
